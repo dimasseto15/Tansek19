@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPKM SMA Islam Al Azhar 19 — Sistem Tata Tertib & Pemulihan Poin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .islamic-geo {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(16, 185, 129, 0.14) 1px, #064e3b 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Container (Pengganti alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Global Modal Container -->
+  <div id="global-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div id="global-modal-box" class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       1. HALAMAN LOGIN (3 TAB PERAN: SISWA, GURU/TANSE, ADMIN SEKOLAH)
+       ======================================================================= -->
+  <div id="view-login" class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Branding Panel Kiri -->
+    <div class="lg:w-5/12 islamic-geo text-white p-8 lg:p-12 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-72 h-72 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-2xl mb-8">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Digital Discipline System</p>
+            <p class="text-sm font-bold">BPKM Al Azhar 19</p>
+          </div>
+        </div>
+
+        <h1 class="text-3xl lg:text-4xl font-extrabold leading-tight mb-4">
+          SMA Islam <span class="text-emerald-300">Al Azhar 19</span>
+        </h1>
+        <p class="text-emerald-100/90 text-sm lg:text-base leading-relaxed mb-8">
+          Portal Buku Pedoman Kedisiplinan Murid (BPKM), E-Book Tata Tertib Pasal 1–14, Pemantauan Poin Pelanggaran Skala 0–50, dan Pemulihan Karakter Digital Terintegrasi Google Sheets.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+            <p class="text-emerald-300 font-extrabold text-base mb-1">Skala 0 / 50</p>
+            <p class="text-emerald-100/80">Aman, Peringatan, Kritis & Skors</p>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+            <p class="text-sky-300 font-extrabold text-base mb-1">3 Hak Akses</p>
+            <p class="text-emerald-100/80">Siswa, Guru/Tanse & Admin Sekolah</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-emerald-200/80">
+        <span>Bidang Kesiswaan & Tim Tanse</span>
+        <span>Cloud Sheets Sync</span>
+      </div>
+    </div>
+
+    <!-- Form Login Panel Kanan -->
+    <div class="lg:w-7/12 flex items-center justify-center p-6 sm:p-10 bg-slate-50">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200 p-6 sm:p-8 relative z-10">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+            Assalamu'alaikum Warahmatullahi Wabarakatuh
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Masuk ke Portal BPKM</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Pilih tab peran Anda di bawah ini untuk masuk</p>
+        </div>
+
+        <!-- 3 TAB PILIHAN PERAN -->
+        <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-100 rounded-2xl mb-6" role="tablist">
+          <button type="button" id="btn-tab-siswa" onclick="switchRoleTab('siswa')"
+            class="cursor-pointer py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-emerald-800 shadow-sm flex items-center justify-center gap-1.5">
+            <span>🎓</span>
+            <span>Siswa</span>
+          </button>
+          <button type="button" id="btn-tab-guru" onclick="switchRoleTab('guru')"
+            class="cursor-pointer py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+            <span>🛡️</span>
+            <span>Guru / Tanse</span>
+          </button>
+          <button type="button" id="btn-tab-admin" onclick="switchRoleTab('admin')"
+            class="cursor-pointer py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+            <span>👑</span>
+            <span>Admin</span>
+          </button>
+        </div>
+
+        <!-- FORM 1: SISWA -->
+        <form id="panel-login-siswa" onsubmit="submitLoginSiswa(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">NISN (Username Siswa)</label>
+            <input type="text" id="input-login-nisn" required placeholder="Contoh: 0061234501"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password Sekolah</label>
+            <input type="password" id="input-login-siswa-pass" required placeholder="Masukkan password siswa"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm" />
+          </div>
+          <button type="submit"
+            class="cursor-pointer w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold text-sm shadow-lg shadow-emerald-700/25 transition">
+            Masuk sebagai Siswa
+          </button>
+
+          <!-- Isi Cepat Demo Siswa -->
+          <div class="pt-4 border-t border-slate-100">
+            <p class="text-xs font-semibold text-slate-500 mb-2.5">Isi Cepat Akun Demo Siswa (Klik untuk uji coba):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" onclick="quickFillSiswa('0061234501')"
+                class="cursor-pointer p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-left transition">
+                <span class="block text-[11px] font-bold text-emerald-800">1. Aman (0 Poin)</span>
+                <span class="block text-[10px] text-emerald-700 truncate">0061234501 • 11 A</span>
+              </button>
+              <button type="button" onclick="quickFillSiswa('0061234502')"
+                class="cursor-pointer p-2.5 rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-left transition">
+                <span class="block text-[11px] font-bold text-amber-800">2. Peringatan (10)</span>
+                <span class="block text-[10px] text-amber-700 truncate">0061234502 • 11 B</span>
+              </button>
+              <button type="button" onclick="quickFillSiswa('0061234503')"
+                class="cursor-pointer p-2.5 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-left transition">
+                <span class="block text-[11px] font-bold text-rose-800">3. Kritis (30)</span>
+                <span class="block text-[10px] text-rose-700 truncate">0061234503 • 11 C</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- FORM 2: GURU / KESISWAAN / TANSE -->
+        <form id="panel-login-guru" onsubmit="submitLoginGuru(event)" class="space-y-4 hidden">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username / NIP Khusus</label>
+            <input type="text" id="input-login-guru-user" required placeholder="Contoh: guru_tanse"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password Guru / Tanse</label>
+            <input type="password" id="input-login-guru-pass" required placeholder="Masukkan password guru"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20 outline-none text-sm" />
+          </div>
+          <button type="submit"
+            class="cursor-pointer w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-800 to-sky-700 hover:from-blue-900 hover:to-sky-800 text-white font-bold text-sm shadow-lg shadow-blue-800/25 transition">
+            Masuk sebagai Guru / Kesiswaan / Tanse
+          </button>
+
+          <!-- Isi Cepat Demo Guru -->
+          <div class="pt-4 border-t border-slate-100">
+            <p class="text-xs font-semibold text-slate-500 mb-2">Isi Cepat Akun Demo Guru / Tanse:</p>
+            <button type="button" onclick="quickFillGuru()"
+              class="cursor-pointer w-full p-3 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-left transition flex items-center justify-between">
+              <div>
+                <span class="block text-xs font-bold text-sky-950">Ust. Hendra Wijaya, S.Pd. (Tim Tanse)</span>
+                <span class="block text-[11px] text-sky-700">User: <strong>guru_tanse</strong> • Pass: <strong>guru123</strong></span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-sky-700 text-white text-xs font-bold">Isi Akun</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- FORM 3: ADMIN SEKOLAH -->
+        <form id="panel-login-admin" onsubmit="submitLoginAdmin(event)" class="space-y-4 hidden">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username Admin Sekolah</label>
+            <input type="text" id="input-login-admin-user" required placeholder="Contoh: admin"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password Super Admin</label>
+            <input type="password" id="input-login-admin-pass" required placeholder="Masukkan password admin"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+          </div>
+          <button type="submit"
+            class="cursor-pointer w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-sm shadow-lg shadow-amber-700/25 transition">
+            Masuk sebagai Admin Sekolah
+          </button>
+
+          <!-- Isi Cepat Demo Admin -->
+          <div class="pt-4 border-t border-slate-100">
+            <p class="text-xs font-semibold text-slate-500 mb-2">Isi Cepat Akun Demo Admin Sekolah:</p>
+            <button type="button" onclick="quickFillAdmin()"
+              class="cursor-pointer w-full p-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-left transition flex items-center justify-between">
+              <div>
+                <span class="block text-xs font-bold text-amber-950">Administrator Utama BPKM Al Azhar 19</span>
+                <span class="block text-[11px] text-amber-800">User: <strong>admin</strong> • Pass: <strong>admin123</strong></span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">Isi Akun</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       2. APLIKASI UTAMA (PORTAL SISWA / GURU / ADMIN SEKOLAH)
+       ======================================================================= -->
+  <div id="view-app" class="hidden min-h-screen flex-col">
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-sky-700 flex items-center justify-center text-white font-extrabold shadow">
+            19
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900 text-sm sm:text-base">BPKM Al Azhar 19</span>
+              <span id="badge-header-role" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                SISWA
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Sistem Tata Tertib & Pemulihan Poin Karakter</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Google Sheets Status Pill -->
+          <button type="button" onclick="handleSheetsPillClick()"
+            class="cursor-pointer hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 border border-slate-200 text-xs transition">
+            <span id="dot-sheets-status" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="text-sheets-status" class="font-semibold text-slate-700">Google Sheets DB: Aktif</span>
+          </button>
+
+          <div class="text-right hidden sm:block">
+            <p id="text-header-name" class="text-xs font-bold text-slate-900">Nama Pengguna</p>
+            <p id="text-header-sub" class="text-[11px] text-slate-500">Keterangan</p>
+          </div>
+
+          <button type="button" onclick="logoutUser()"
+            class="cursor-pointer px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center gap-1.5">
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="bg-slate-50 border-t border-slate-200/80 overflow-x-auto">
+        <div id="nav-tabs-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1.5 py-2">
+          <!-- Dynamic Navigation Buttons -->
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main id="app-workspace" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Dynamic Content -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+      &copy; 2026 SMA Islam Al Azhar 19 • Bidang Kesiswaan, Tim Tanse & Administrator Sistem • Terintegrasi Google Sheets
+    </footer>
+  </div>
+
+  <!-- =======================================================================
+       3. JAVASCRIPT APPLICATION ENGINE (BERSIH, SINGLE SOURCE OF TRUTH)
+       ======================================================================= -->
+  <script>
+    // -----------------------------------------------------------------------
+    // A. DATA MASTER DEFAULT (E-BOOK PASAL 1-14, KATEGORI PELANGGARAN, BANK SOAL)
+    // -----------------------------------------------------------------------
+    const INITIAL_EBOOK_PASAL = [
+      { id: "PSL-01", pasal: "Pasal 1", judul: "Ketentuan Umum & Landasan Adab Islami", kategori: "Umum & Adab", poinInfo: "Pedoman Dasar", isi: "Setiap murid SMA Islam Al Azhar 19 wajib menjunjung tinggi nilai-nilai keislaman, akhlakul karimah, adab kepada guru, orang tua, dan sesama teman, serta menaati seluruh aturan Buku Pedoman Kedisiplinan Murid (BPKM) baik di dalam maupun di luar lingkungan sekolah." },
+      { id: "PSL-02", pasal: "Pasal 2", judul: "Kewajiban Ibadah & Kegiatan Keagamaan", kategori: "Ibadah", poinInfo: "+2 s/d +3 Poin", isi: "Murid wajib mengikuti ikrar pagi, tadarus Al-Qur'an, shalat Dzuhur dan Ashar berjamaah di masjid sekolah, serta shalat Jumat bagi murid putra. Meninggalkan shalat berjamaah tanpa uzur syar'i dikenakan pembinaan dan pencatatan poin (+3 poin)." },
+      { id: "PSL-03", pasal: "Pasal 3", judul: "Kehadiran & Ketepatan Waktu Masuk Sekolah", kategori: "Kedisiplinan Waktu", poinInfo: "+2 Poin", isi: "Jam masuk sekolah dimulai pukul 06.45 WIB (bel ikrar). Murid yang hadir melewati pukul 06.45 WIB dinyatakan terlambat masuk sekolah dan dicatat pelanggaran (+2 poin). Keterlambatan berulang akan mendapatkan pemanggilan orang tua." },
+      { id: "PSL-04", pasal: "Pasal 4", judul: "Tata Tertib Seragam Sekolah & Atribut Resmi", kategori: "Seragam & Atribut", poinInfo: "+5 Poin (Fokus Utama)", isi: "Murid wajib mengenakan seragam resmi Al Azhar sesuai jadwal hari (Putih-Abu, Batik Al Azhar, Pramuka, Olahraga) lengkap dengan badge lokasi, dasi, ikat pinggang hitam berlogo, kaos kaki putih/hitam sesuai ketentuan, dan sepatu hitam polos. Pelanggaran seragam/atribut dikenakan bobot +5 poin." },
+      { id: "PSL-05", pasal: "Pasal 5", judul: "Kerapian Rambut, Kuku & Penampilan (Larangan Makeup Tebal)", kategori: "Penampilan", poinInfo: "+3 Poin", isi: "Murid putra wajib berambut pendek rapi (tidak menyentuh kerah, telinga, dan alis) serta tidak dicat. Murid putri wajib mengenakan jilbab putih/seragam rapi menutup dada, tidak bermakeup tebal, tidak memakai softlens berwarna, dan tidak memakai perhiasan berlebihan (+3 poin)." },
+      { id: "PSL-06", pasal: "Pasal 6", judul: "Etika Pergaulan & Perilaku Sopan Santun", kategori: "Etika & Perilaku", poinInfo: "+3 Poin", isi: "Murid dilarang berkata kasar, mengumpat, membentak guru/karyawan, melakukan perundungan (bullying) verbal maupun non-verbal, serta wajib menjaga batas pergaulan Islami antara ikhwan dan akhwat (+3 poin s/d +10 poin)." },
+      { id: "PSL-07", pasal: "Pasal 7", judul: "Larangan Rokok, Vape (Rokok Elektrik) & Zat Adiktif", kategori: "Larangan Keras", poinInfo: "+3 s/d +15 Poin", isi: "Murid dilarang keras membawa, menyimpan, mengedarkan, atau mengisap rokok konvensional maupun rokok elektrik (vape/pod) di lingkungan sekolah maupun saat berseragam sekolah (+3 poin untuk kepemilikan awal hingga +15 poin untuk penggunaan)." },
+      { id: "PSL-08", pasal: "Pasal 8", judul: "Penggunaan Gawai (Smartphone) & Perangkat Elektronik", kategori: "Teknologi & KBM", poinInfo: "+3 Poin", isi: "Selama Kegiatan Belajar Mengajar (KBM) berlangsung, gawai wajib disimpan di loker/kotak kelas kecuali atas izin guru mata pelajaran untuk kebutuhan pembelajaran. Bermain game atau media sosial saat KBM dikenakan penyitaan sementara dan +3 poin." },
+      { id: "PSL-09", pasal: "Pasal 9", judul: "Kebersihan Kelas, Lingkungan & Fasilitas Sekolah", kategori: "Lingkungan", poinInfo: "+2 Poin", isi: "Setiap murid bertanggung jawab menjaga kebersihan ruang kelas, masjid, kantin, dan taman sekolah. Dilarang mencoret-coret meja/dinding (vandalisme) atau merusak fasilitas sekolah (+2 poin + kewajiban mengganti kerusakan)." },
+      { id: "PSL-10", pasal: "Pasal 10", judul: "Ketertiban Upacara Bendera & Kegiatan Sekolah", kategori: "Kedisiplinan Waktu", poinInfo: "+2 Poin", isi: "Murid wajib mengikuti upacara bendera hari Senin dan hari besar nasional dengan khidmat dan atribut lengkap. Tidak mengikuti barisan upacara tanpa alasan kesehatan dikenakan +2 poin." },
+      { id: "PSL-11", pasal: "Pasal 11", judul: "Izin Meninggalkan Sekolah & Surat Keterangan", kategori: "Kehadiran", poinInfo: "+3 Poin", isi: "Murid yang meninggalkan lingkungan sekolah sebelum jam pulang wajib mengantongi surat izin resmi dari guru piket/kesiswaan. Keluar lingkungan sekolah tanpa izin (membolos) dikenakan +3 s/d +5 poin." },
+      { id: "PSL-12", pasal: "Pasal 12", judul: "Klasifikasi Skala Poin Pelanggaran (0 – 50 Poin)", kategori: "Mekanisme Poin", poinInfo: "Skala 0/50", isi: "Akumulasi poin pelanggaran murid dihitung pada skala 0 hingga 50: (a) 0 Poin: Status AMAN; (b) 1–24 Poin: Status PERINGATAN; (c) 25–49 Poin: Status PEMBINAAN / KRITIS; (d) 50 Poin: Status SKORS (Sanksi Skorsing Sekolah)." },
+      { id: "PSL-13", pasal: "Pasal 13", judul: "Mekanisme Pemulihan Poin Mandiri (Kuis 50 Soal)", kategori: "Pemulihan Poin", poinInfo: "Poin < 25", isi: "Murid dengan total poin di bawah 25 (< 25) wajib menurunkan poin secara mandiri melalui paket Kuis Pemulihan (50 soal) sesuai jenis pelanggaran dalam batas waktu 7 hari (1 minggu). Jika melewati batas waktu 7 hari, dikenakan penalti keterlambatan +1 poin per kategori yang belum diselesaikan." },
+      { id: "PSL-14", pasal: "Pasal 14", judul: "Prosedur Pemutihan Guru/Tanse, Kuis Tambahan & Sanksi Skorsing", kategori: "Pemulihan & Skorsing", poinInfo: "Poin >= 25 & 50", isi: "Jika poin mencapai >= 25, akses kuis reguler otomatis terkunci. Murid wajib menghadap Kesiswaan/Tanse untuk menjalankan tugas pembinaan fisik/karakter, mengunggah bukti foto paraf guru hingga status Complete (poin turun ke 10), lalu mengerjakan Kuis Tambahan agar poin kembali 0. Jika menyentuh 50 poin, murid dikenakan sanksi SKORS." }
+    ];
+
+    const INITIAL_JENIS_PELANGGARAN = [
+      { id: "seragam", nama: "Pelanggaran Seragam & Atribut Sekolah", pasal: "Pasal 4", poin: 5 },
+      { id: "vape", nama: "Membawa / Menggunakan Vape / Rokok Elektrik", pasal: "Pasal 7", poin: 3 },
+      { id: "makeup", nama: "Bermakeup Tebal / Penampilan Tidak Sesuai", pasal: "Pasal 5", poin: 3 },
+      { id: "kasar", nama: "Berperilaku Kasar / Tidak Sopan", pasal: "Pasal 6", poin: 3 },
+      { id: "terlambat", nama: "Terlambat Masuk Sekolah (> 06.45 WIB)", pasal: "Pasal 3", poin: 2 },
+      { id: "gawai", nama: "Menyalahgunakan Gawai Saat KBM", pasal: "Pasal 8", poin: 3 },
+      { id: "ibadah", nama: "Tidak Mengikuti Shalat Berjamaah Tanpa Uzur", pasal: "Pasal 2", poin: 3 }
+    ];
+
+    const INITIAL_BANK_SOAL = [
+      { id: "SOAL-01", kategori: "Kedisiplinan Waktu", q: "Pukul berapakah batas waktu hadir (bel ikrar pagi) murid SMA Islam Al Azhar 19?", opts: ["06.30 WIB", "06.45 WIB", "07.00 WIB", "07.15 WIB"], ans: 1 },
+      { id: "SOAL-02", kategori: "Seragam & Atribut", q: "Berapakah bobot poin pelanggaran untuk kategori pelanggaran seragam & atribut sesuai Pasal 4 BPKM?", opts: ["+2 Poin", "+3 Poin", "+5 Poin", "+10 Poin"], ans: 2 },
+      { id: "SOAL-03", kategori: "Mekanisme Poin", q: "Apa status murid jika total poin pelanggaran berada pada rentang 1 hingga 24 poin?", opts: ["AMAN", "PERINGATAN", "PEMBINAAN / KRITIS", "SKORS"], ans: 1 },
+      { id: "SOAL-04", kategori: "Mekanisme Poin", q: "Apa yang terjadi pada fitur kuis reguler apabila total poin murid mencapai angka 25 atau lebih?", opts: ["Poin langsung 0", "Kuis reguler otomatis terkunci", "Mendapat bonus poin", "Bebas tugas"], ans: 1 },
+      { id: "SOAL-05", kategori: "Pemulihan Poin", q: "Berapa lama batas waktu (deadline) pengerjaan paket Kuis Pemulihan 50 soal untuk jalur mandiri?", opts: ["1 hari (24 jam)", "3 hari", "7 hari (1 minggu)", "30 hari"], ans: 2 },
+      { id: "SOAL-06", kategori: "Pemulihan Poin", q: "Berapa penalti penambahan poin jika siswa melewati deadline 1 minggu pengerjaan kuis mandiri?", opts: ["+1 poin per kategori", "+5 poin langsung", "+10 poin", "Tidak ada penalti"], ans: 0 },
+      { id: "SOAL-07", kategori: "Pemulihan Poin", q: "Setelah bukti foto paraf tugas hukuman diverifikasi 'Complete' oleh guru pada status Kritis (>=25), poin siswa akan turun menjadi...", opts: ["0 Poin", "5 Poin", "10 Poin", "15 Poin"], ans: 2 },
+      { id: "SOAL-08", kategori: "Pemulihan Poin", q: "Bagaimana cara menurunkan sisa 10 poin setelah proses pemutihan guru agar kembali bersih menjadi 0 poin?", opts: ["Menunggu bulan depan", "Mengerjakan Kuis Tambahan di aplikasi", "Mengisi biodata ulang", "Tidak perlu dilakukan apa-apa"], ans: 1 },
+      { id: "SOAL-09", kategori: "Larangan Keras", q: "Pasal berapakah dalam BPKM SMA Islam Al Azhar 19 yang mengatur larangan membawa rokok dan vape?", opts: ["Pasal 2", "Pasal 4", "Pasal 7", "Pasal 12"], ans: 2 },
+      { id: "SOAL-10", kategori: "Mekanisme Poin", q: "Berapakah batas maksimal poin pelanggaran yang berujung pada sanksi skorsing sekolah?", opts: ["25 Poin", "35 Poin", "40 Poin", "50 Poin"], ans: 3 }
+    ];
+
+    const DEFAULT_DB = {
+      gsheetWebhookUrl: "",
+      ebookPasal: JSON.parse(JSON.stringify(INITIAL_EBOOK_PASAL)),
+      jenisPelanggaran: JSON.parse(JSON.stringify(INITIAL_JENIS_PELANGGARAN)),
+      bankSoal: JSON.parse(JSON.stringify(INITIAL_BANK_SOAL)),
+      admins: [
+        { username: "admin", password: "admin123", nama: "Administrator Utama BPKM Al Azhar 19", jabatan: "Super Admin & IT Kesiswaan" }
+      ],
+      teachers: [
+        { nip: "guru_tanse", password: "guru123", nama: "Ust. Hendra Wijaya, S.Pd.", jabatan: "Koordinator Kesiswaan & Tim Tanse" },
+        { nip: "NIP19900817", password: "guru123", nama: "Ustdz. Siti Rahmawati, M.Pd.", jabatan: "Guru BK & Pembina Karakter" }
+      ],
+      students: [
+        {
+          nisn: "0061234501",
+          password: "siswa123",
+          nama: "Ahmad Fauzan Al-Ghifari",
+          kelas: "11 A",
+          poin: 0,
+          violations: [],
+          remediationTasks: [],
+          extraQuizAvailable: false
+        },
+        {
+          nisn: "0061234502",
+          password: "siswa123",
+          nama: "Nadia Putri Salsabila",
+          kelas: "11 B",
+          poin: 10,
+          violations: [
+            {
+              id: "VIO-101",
+              jenisId: "seragam",
+              namaPelanggaran: "Pelanggaran Seragam & Atribut Sekolah",
+              pasal: "Pasal 4",
+              poin: 5,
+              catatan: "Tidak memakai dasi resmi Al Azhar dan ikat pinggang tidak berlogo saat apel pagi.",
+              tanggal: new Date(Date.now() - 2 * 86400000).toISOString(),
+              deadline: new Date(Date.now() + 5 * 86400000).toISOString(),
+              status: "Belum Dikerjakan",
+              penaltyApplied: false
+            },
+            {
+              id: "VIO-102",
+              jenisId: "makeup",
+              namaPelanggaran: "Bermakeup Tebal / Penampilan Tidak Sesuai",
+              pasal: "Pasal 5",
+              poin: 3,
+              catatan: "Menggunakan lip tint mencolok saat KBM berlangsung.",
+              tanggal: new Date(Date.now() - 1 * 86400000).toISOString(),
+              deadline: new Date(Date.now() + 6 * 86400000).toISOString(),
+              status: "Belum Dikerjakan",
+              penaltyApplied: false
+            },
+            {
+              id: "VIO-103",
+              jenisId: "terlambat",
+              namaPelanggaran: "Terlambat Masuk Sekolah (> 06.45 WIB)",
+              pasal: "Pasal 3",
+              poin: 2,
+              catatan: "Hadir pukul 07.05 WIB di gerbang utama.",
+              tanggal: new Date(Date.now() - 43200000).toISOString(),
+              deadline: new Date(Date.now() + 6.5 * 86400000).toISOString(),
+              status: "Belum Dikerjakan",
+              penaltyApplied: false
+            }
+          ],
+          remediationTasks: [],
+          extraQuizAvailable: false
+        },
+        {
+          nisn: "0061234503",
+          password: "siswa123",
+          nama: "Muhammad Rafi Pratama",
+          kelas: "11 C",
+          poin: 30,
+          violations: [
+            {
+              id: "VIO-201",
+              jenisId: "seragam",
+              namaPelanggaran: "Pelanggaran Seragam & Atribut Sekolah",
+              pasal: "Pasal 4",
+              poin: 5,
+              catatan: "Baju seragam dikeluarkan dan memakai sepatu non-hitam.",
+              tanggal: new Date(Date.now() - 5 * 86400000).toISOString(),
+              deadline: new Date(Date.now() + 2 * 86400000).toISOString(),
+              status: "Terkunci (Poin >= 25)",
+              penaltyApplied: false
+            },
+            {
+              id: "VIO-202",
+              jenisId: "vape",
+              namaPelanggaran: "Membawa / Menggunakan Vape / Rokok Elektrik",
+              pasal: "Pasal 7",
+              poin: 15,
+              catatan: "Kedapatan membawa device pod di dalam tas saat razia ketertiban.",
+              tanggal: new Date(Date.now() - 3 * 86400000).toISOString(),
+              deadline: new Date(Date.now() + 4 * 86400000).toISOString(),
+              status: "Terkunci (Poin >= 25)",
+              penaltyApplied: false
+            },
+            {
+              id: "VIO-203",
+              jenisId: "kasar",
+              namaPelanggaran: "Berperilaku Kasar / Tidak Sopan",
+              pasal: "Pasal 6",
+              poin: 10,
+              catatan: "Berbicara dengan nada tinggi saat ditegur petugas piket.",
+              tanggal: new Date(Date.now() - 1 * 86400000).toISOString(),
+              deadline: new Date(Date.now() + 6 * 86400000).toISOString(),
+              status: "Terkunci (Poin >= 25)",
+              penaltyApplied: false
+            }
+          ],
+          remediationTasks: [
+            {
+              id: "TSK-901",
+              deskripsi: "Membersihkan area taman depan Masjid Al Azhar selama 1 jam sepulang sekolah & menyetorkan hafalan QS. Al-Hujurat ayat 11-13 kepada Tim Tanse.",
+              poinPemulihan: 20,
+              tanggalBeri: new Date(Date.now() - 18000000).toISOString(),
+              status: "Menunggu Bukti Paraf",
+              buktiFotoUrl: ""
+            }
+          ],
+          extraQuizAvailable: false
+        },
+        {
+          nisn: "0061234504",
+          password: "siswa123",
+          nama: "Aisyah Zahra Kamila",
+          kelas: "12 A",
+          poin: 5,
+          violations: [
+            {
+              id: "VIO-301",
+              jenisId: "seragam",
+              namaPelanggaran: "Pelanggaran Seragam & Atribut Sekolah",
+              pasal: "Pasal 4",
+              poin: 5,
+              catatan: "Tidak memakai badge lokasi sekolah pada lengan seragam batik.",
+              tanggal: new Date(Date.now() - 86400000).toISOString(),
+              deadline: new Date(Date.now() + 6 * 86400000).toISOString(),
+              status: "Belum Dikerjakan",
+              penaltyApplied: false
+            }
+          ],
+          remediationTasks: [],
+          extraQuizAvailable: false
+        }
+      ],
+      sheetLogs: [
+        {
+          timestamp: new Date(Date.now() - 3600000).toLocaleString('id-ID'),
+          sheetName: "Pelanggaran",
+          aksi: "INPUT_PELANGGARAN",
+          detail: "Muhammad Rafi Pratama (11 C) +10 Poin - Berperilaku Kasar",
+          syncStatus: "Tersimpan di Sheets"
+        }
+      ]
+    };
+
+    // State Global
+    const STORAGE_KEY = "bpkm_alazhar19_clean_v3";
+    let db = loadDatabase();
+    let sessionUser = null; // { role: 'siswa' | 'guru' | 'admin', id: string }
+    let currentTab = "";
+
+    // Filter states
+    let filterKelasRekap = "Semua";
+    let searchEbookText = "";
+    let filterEbookCat = "Semua";
+    let searchAdminSiswa = "";
+    let filterAdminSiswaKelas = "Semua";
+    let filterAdminSoalKat = "Semua";
+    let tempProofPreviews = {};
+    let quizSession = null;
+
+    function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.admins)) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Resetting local storage state:", err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+
+    function saveDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (err) {
+        console.warn("Storage write error:", err);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // B. UTILITAS TOAST, MODAL & GOOGLE SHEETS SYNC
+    // -----------------------------------------------------------------------
+    function showToast(title, message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const themes = {
+        success: "bg-emerald-900 text-white border-emerald-400",
+        danger: "bg-rose-900 text-white border-rose-400",
+        warning: "bg-amber-800 text-white border-amber-300",
+        info: "bg-slate-900 text-white border-sky-400"
+      };
+      const icons = { success: "✅", danger: "🚨", warning: "⚠️", info: "ℹ️" };
+
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto p-4 rounded-2xl shadow-xl border-l-4 ${themes[type] || themes.info} transition-all duration-300`;
+      el.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="text-base shrink-0">${icons[type] || icons.info}</span>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-extrabold tracking-wide">${title}</p>
+            <p class="text-[11px] text-white/90 mt-0.5 leading-relaxed">${message}</p>
+          </div>
+          <button type="button" onclick="this.parentElement.parentElement.remove()" class="cursor-pointer text-white/70 hover:text-white text-sm font-bold">&times;</button>
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 4200);
+    }
+
+    function openModal(html) {
+      const modal = document.getElementById("global-modal");
+      const box = document.getElementById("global-modal-box");
+      if (!modal || !box) return;
+      box.innerHTML = html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("global-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function pushToGoogleSheets(sheetName, action, payload, detailText) {
+      const timestamp = new Date().toLocaleString('id-ID');
+      let syncStatus = "Tersimpan (Local Sheet DB)";
+
+      if (db.gsheetWebhookUrl && db.gsheetWebhookUrl.startsWith("http")) {
+        try {
+          await fetch(db.gsheetWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ timestamp, sheetName, action, payload })
+          });
+          syncStatus = "Terkirim ke Google Sheets Cloud";
+        } catch (e) {
+          syncStatus = "Antrean Offline (Local Saved)";
+        }
+      }
+
+      db.sheetLogs.unshift({
+        timestamp,
+        sheetName,
+        aksi: action,
+        detail: detailText,
+        syncStatus
+      });
+      if (db.sheetLogs.length > 60) db.sheetLogs.pop();
+      saveDatabase();
+      refreshSheetsIndicator();
+    }
+
+    function refreshSheetsIndicator() {
+      const dot = document.getElementById("dot-sheets-status");
+      const txt = document.getElementById("text-sheets-status");
+      if (!dot || !txt) return;
+      if (db.gsheetWebhookUrl && db.gsheetWebhookUrl.startsWith("http")) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+        txt.textContent = "Google Sheets Live Terhubung";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-sky-500";
+        txt.textContent = "Google Sheets DB: Siap";
+      }
+    }
+
+    function getPointStatusMeta(poin) {
+      if (poin <= 0) {
+        return {
+          label: "AMAN",
+          desc: "Belum ada catatan pelanggaran aktif. Pertahankan akhlak dan kedisiplinan!",
+          badge: "bg-emerald-100 text-emerald-800 border-emerald-300",
+          bar: "bg-emerald-500",
+          border: "border-emerald-200",
+          text: "text-emerald-700"
+        };
+      }
+      if (poin <= 24) {
+        return {
+          label: "PERINGATAN",
+          desc: "Anda memiliki catatan pelanggaran. Wajib menurunkan poin lewat Kuis Mandiri (50 soal) sebelum deadline 7 hari.",
+          badge: "bg-amber-100 text-amber-800 border-amber-300",
+          bar: "bg-amber-500",
+          border: "border-amber-200",
+          text: "text-amber-700"
+        };
+      }
+      if (poin <= 49) {
+        return {
+          label: "PEMBINAAN / KRITIS",
+          desc: "Akses kuis reguler otomatis TERKUNCI! Anda wajib menghadap Guru Kesiswaan / Tanse untuk tugas pemutihan poin.",
+          badge: "bg-rose-100 text-rose-800 border-rose-300",
+          bar: "bg-rose-600",
+          border: "border-rose-300",
+          text: "text-rose-700"
+        };
+      }
+      return {
+        label: "SKORS (50 POIN)",
+        desc: "Batas maksimal pelanggaran (50/50) tercapai. Siswa dikenakan sanksi skorsing sekolah & pemanggilan orang tua.",
+        badge: "bg-slate-900 text-rose-300 border-rose-600",
+        bar: "bg-rose-900",
+        border: "border-rose-600",
+        text: "text-rose-900"
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // C. LOGIKA LOGIN 3 PERAN (SISWA, GURU/TANSE, ADMIN SEKOLAH)
+    // -----------------------------------------------------------------------
+    function switchRoleTab(role) {
+      const btnSiswa = document.getElementById("btn-tab-siswa");
+      const btnGuru = document.getElementById("btn-tab-guru");
+      const btnAdmin = document.getElementById("btn-tab-admin");
+
+      const panelSiswa = document.getElementById("panel-login-siswa");
+      const panelGuru = document.getElementById("panel-login-guru");
+      const panelAdmin = document.getElementById("panel-login-admin");
+
+      const baseInactive = "cursor-pointer py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5";
+
+      btnSiswa.className = baseInactive;
+      btnGuru.className = baseInactive;
+      btnAdmin.className = baseInactive;
+
+      panelSiswa.classList.add("hidden");
+      panelGuru.classList.add("hidden");
+      panelAdmin.classList.add("hidden");
+
+      if (role === "siswa") {
+        btnSiswa.className = "cursor-pointer py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-emerald-800 shadow-sm flex items-center justify-center gap-1.5";
+        panelSiswa.classList.remove("hidden");
+      } else if (role === "guru") {
+        btnGuru.className = "cursor-pointer py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-900 shadow-sm flex items-center justify-center gap-1.5";
+        panelGuru.classList.remove("hidden");
+      } else if (role === "admin") {
+        btnAdmin.className = "cursor-pointer py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-amber-800 shadow-sm flex items-center justify-center gap-1.5";
+        panelAdmin.classList.remove("hidden");
+      }
+    }
+
+    function quickFillSiswa(nisn) {
+      document.getElementById("input-login-nisn").value = nisn;
+      document.getElementById("input-login-siswa-pass").value = "siswa123";
+      showToast("Akun Demo Siswa Terisi", `NISN ${nisn} siap digunakan. Klik tombol Masuk sebagai Siswa.`, "info");
+    }
+
+    function quickFillGuru() {
+      document.getElementById("input-login-guru-user").value = "guru_tanse";
+      document.getElementById("input-login-guru-pass").value = "guru123";
+      showToast("Akun Demo Guru Terisi", "Username 'guru_tanse' siap digunakan. Klik Masuk sebagai Guru.", "info");
+    }
+
+    function quickFillAdmin() {
+      document.getElementById("input-login-admin-user").value = "admin";
+      document.getElementById("input-login-admin-pass").value = "admin123";
+      showToast("Akun Demo Admin Terisi", "Username 'admin' & Password 'admin123' telah diisi. Klik Masuk sebagai Admin Sekolah.", "info");
+    }
+
+    function submitLoginSiswa(e) {
+      e.preventDefault();
+      const nisn = document.getElementById("input-login-nisn").value.trim();
+      const pass = document.getElementById("input-login-siswa-pass").value.trim();
+      const found = db.students.find(s => s.nisn === nisn && s.password === pass);
+      if (!found) {
+        showToast("Login Siswa Gagal", "NISN atau Password salah. Gunakan tombol Isi Cepat Akun Demo di bawah.", "danger");
+        return;
+      }
+      sessionUser = { role: "siswa", id: found.nisn };
+      launchPortal();
+      showToast("Selamat Datang", `Assalamu'alaikum, ${found.nama} (${found.kelas})`, "success");
+    }
+
+    function submitLoginGuru(e) {
+      e.preventDefault();
+      const user = document.getElementById("input-login-guru-user").value.trim();
+      const pass = document.getElementById("input-login-guru-pass").value.trim();
+      const found = db.teachers.find(t => t.nip.toLowerCase() === user.toLowerCase() && t.password === pass);
+      if (!found) {
+        showToast("Login Guru Gagal", "Username/NIP atau Password tidak sesuai.", "danger");
+        return;
+      }
+      sessionUser = { role: "guru", id: found.nip };
+      launchPortal();
+      showToast("Login Kesiswaan Berhasil", `Selamat bertugas, ${found.nama}`, "success");
+    }
+
+    function submitLoginAdmin(e) {
+      e.preventDefault();
+      const user = document.getElementById("input-login-admin-user").value.trim();
+      const pass = document.getElementById("input-login-admin-pass").value.trim();
+      const found = db.admins.find(a => a.username.toLowerCase() === user.toLowerCase() && a.password === pass);
+      if (!found) {
+        showToast("Login Admin Gagal", "Username atau Password Admin Sekolah tidak sesuai.", "danger");
+        return;
+      }
+      sessionUser = { role: "admin", id: found.username };
+      launchPortal();
+      showToast("Login Admin Sekolah Berhasil", `Selamat datang di Pusat Kendali, ${found.nama}`, "success");
+    }
+
+    function logoutUser() {
+      sessionUser = null;
+      document.getElementById("view-app").classList.add("hidden");
+      document.getElementById("view-app").classList.remove("flex");
+      document.getElementById("view-login").classList.remove("hidden");
+    }
+
+    function launchPortal() {
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-app").classList.remove("hidden");
+      document.getElementById("view-app").classList.add("flex");
+      refreshSheetsIndicator();
+
+      const badge = document.getElementById("badge-header-role");
+      const nameEl = document.getElementById("text-header-name");
+      const subEl = document.getElementById("text-header-sub");
+
+      if (sessionUser.role === "siswa") {
+        const s = getActiveStudent();
+        badge.textContent = "PORTAL SISWA";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800";
+        nameEl.textContent = s.nama;
+        subEl.textContent = `NISN: ${s.nisn} • Kelas ${s.kelas}`;
+        currentTab = "siswa-home";
+      } else if (sessionUser.role === "guru") {
+        const t = db.teachers.find(x => x.nip === sessionUser.id);
+        badge.textContent = "GURU / KESISWAAN / TANSE";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900";
+        nameEl.textContent = t.nama;
+        subEl.textContent = `${t.nip} • ${t.jabatan}`;
+        currentTab = "guru-home";
+      } else if (sessionUser.role === "admin") {
+        const a = db.admins.find(x => x.username === sessionUser.id);
+        badge.textContent = "ADMIN SEKOLAH";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300";
+        nameEl.textContent = a.nama;
+        subEl.textContent = `User: ${a.username} • ${a.jabatan}`;
+        currentTab = "admin-home";
+      }
+
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    function getActiveStudent() {
+      return db.students.find(s => s.nisn === sessionUser.id);
+    }
+
+    function navigateTab(tabId) {
+      currentTab = tabId;
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    function handleSheetsPillClick() {
+      if (sessionUser && (sessionUser.role === "guru" || sessionUser.role === "admin")) {
+        navigateTab("sheets-db");
+      } else {
+        showToast("Integrasi Google Sheets", "Catatan poin dan hasil kuis Anda otomatis tersinkron ke database Kesiswaan SMA Islam Al Azhar 19.", "info");
+      }
+    }
+
+    function renderNavBar() {
+      const bar = document.getElementById("nav-tabs-bar");
+      if (!bar || !sessionUser) return;
+
+      let items = [];
+      if (sessionUser.role === "siswa") {
+        const s = getActiveStudent();
+        const pendingCount = s.remediationTasks.filter(t => t.status !== "Complete").length;
+        items = [
+          { id: "siswa-home", icon: "🏠", label: "Beranda & Status Poin" },
+          { id: "siswa-pemulihan", icon: "🎯", label: `Pemulihan Poin & Kuis${pendingCount > 0 ? ` (${pendingCount})` : ""}` },
+          { id: "ebook-bpkm", icon: "📖", label: `E-Book BPKM (${db.ebookPasal.length} Pasal)` }
+        ];
+      } else if (sessionUser.role === "guru") {
+        const waitingProof = db.students.reduce((sum, st) => sum + st.remediationTasks.filter(t => t.status === "Menunggu Verifikasi Guru").length, 0);
+        items = [
+          { id: "guru-home", icon: "📊", label: "Dashboard Pemantauan" },
+          { id: "guru-input", icon: "➕", label: "Input Pelanggaran" },
+          { id: "guru-rekap", icon: "🏫", label: "Rekap Per Kelas" },
+          { id: "guru-pemulihan", icon: "✅", label: `Pemulihan & Verifikasi${waitingProof > 0 ? ` (${waitingProof})` : ""}` },
+          { id: "sheets-db", icon: "📗", label: "Database Google Sheets" },
+          { id: "ebook-bpkm", icon: "📖", label: "E-Book BPKM" }
+        ];
+      } else if (sessionUser.role === "admin") {
+        items = [
+          { id: "admin-home", icon: "👑", label: "Ringkasan Admin & Audit" },
+          { id: "admin-siswa", icon: "🎓", label: `Data Siswa (${db.students.length})` },
+          { id: "admin-guru", icon: "👨‍🏫", label: `Guru / Tanse (${db.teachers.length})` },
+          { id: "admin-pasal", icon: "⚖️", label: "Pasal & Bobot Poin" },
+          { id: "admin-soal", icon: "📝", label: `Bank Soal (${db.bankSoal.length})` },
+          { id: "sheets-db", icon: "📗", label: "Database Google Sheets" }
+        ];
+      }
+
+      bar.innerHTML = items.map(item => {
+        const active = currentTab === item.id;
+        const activeStyle = sessionUser.role === "admin"
+          ? "bg-amber-700 text-white shadow-sm"
+          : sessionUser.role === "guru"
+          ? "bg-blue-900 text-white shadow-sm"
+          : "bg-emerald-700 text-white shadow-sm";
+        return `
+          <button type="button" onclick="navigateTab('${item.id}')"
+            class="cursor-pointer whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+              active ? activeStyle : "text-slate-600 hover:bg-white hover:text-slate-900"
+            }">
+            <span>${item.icon}</span>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById("app-workspace");
+      if (!ws) return;
+
+      switch (currentTab) {
+        case "siswa-home": ws.innerHTML = viewSiswaHome(); break;
+        case "siswa-pemulihan": ws.innerHTML = viewSiswaPemulihan(); break;
+        case "ebook-bpkm": ws.innerHTML = viewEbookBpkm(); break;
+        case "guru-home": ws.innerHTML = viewGuruHome(); break;
+        case "guru-input": ws.innerHTML = viewGuruInput(); break;
+        case "guru-rekap": ws.innerHTML = viewGuruRekap(); break;
+        case "guru-pemulihan": ws.innerHTML = viewGuruPemulihan(); break;
+        case "sheets-db": ws.innerHTML = viewDatabaseSheets(); break;
+        case "admin-home": ws.innerHTML = viewAdminHome(); break;
+        case "admin-siswa": ws.innerHTML = viewAdminSiswa(); break;
+        case "admin-guru": ws.innerHTML = viewAdminGuru(); break;
+        case "admin-pasal": ws.innerHTML = viewAdminPasal(); break;
+        case "admin-soal": ws.innerHTML = viewAdminSoal(); break;
+        default: ws.innerHTML = `<div class="p-8 text-center text-slate-500">Memuat tampilan...</div>`;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // D. PORTAL SISWA (HOME, E-BOOK BPKM, PEMULIHAN POIN & KUIS 50 SOAL)
+    // -----------------------------------------------------------------------
+    function viewSiswaHome() {
+      const s = getActiveStudent();
+      const meta = getPointStatusMeta(s.poin);
+      const pct = Math.min(100, Math.round((s.poin / 50) * 100));
+
+      return `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Kartu Profil Singkat -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-4 mb-5">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-2xl font-extrabold shadow">
+                    ${s.nama.charAt(0)}
+                  </div>
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 mb-1">
+                      Murid SMA Islam Al Azhar 19
+                    </span>
+                    <h2 class="text-xl font-extrabold text-slate-900">${s.nama}</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">NISN: <strong class="text-slate-700">${s.nisn}</strong> • Kelas: <strong class="text-emerald-700">${s.kelas}</strong></p>
+                  </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500">Status Kedisiplinan:</span>
+                    <span class="px-2.5 py-0.5 rounded-full font-bold border ${meta.badge}">${meta.label}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Pelanggaran Aktif:</span>
+                    <span class="font-bold text-slate-800">${s.violations.filter(v => !v.status.includes('Selesai')).length} Catatan</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Jalur Pemulihan:</span>
+                    <span class="font-bold ${s.poin >= 25 ? 'text-rose-700' : 'text-emerald-700'}">
+                      ${s.poin === 0 ? 'Bersih (0 Poin)' : s.poin >= 25 ? 'Pemutihan Guru / Tanse' : 'Kuis Mandiri (50 Soal)'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                <button type="button" onclick="navigateTab('siswa-pemulihan')"
+                  class="cursor-pointer flex-1 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition text-center">
+                  Buka Pemulihan Poin &rarr;
+                </button>
+                <button type="button" onclick="navigateTab('ebook-bpkm')"
+                  class="cursor-pointer py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                  E-Book BPKM
+                </button>
+              </div>
+            </div>
+
+            <!-- Indikator Poin Skala 0 / 50 -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border ${meta.border} shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900">Indikator Poin Pelanggaran (Skala 0 / 50)</h3>
+                    <p class="text-xs text-slate-500">Semakin mendekati 50 poin, sanksi pembinaan semakin berat.</p>
+                  </div>
+                  <span class="px-3.5 py-1.5 rounded-2xl text-xs font-extrabold border ${meta.badge}">
+                    STATUS: ${meta.label}
+                  </span>
+                </div>
+
+                <div class="flex items-baseline gap-2 my-3">
+                  <span class="text-5xl font-extrabold ${meta.text}">${s.poin}</span>
+                  <span class="text-xl font-bold text-slate-400">/ 50 Poin</span>
+                </div>
+
+                <div class="pt-2 pb-4">
+                  <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+                    <div class="h-full rounded-full transition-all duration-500 ${meta.bar}" style="width: ${pct}%"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-2">
+                    <span class="text-emerald-700">0 (Aman)</span>
+                    <span class="text-amber-700">1–24 (Peringatan)</span>
+                    <span class="text-rose-700">25–49 (Kritis)</span>
+                    <span class="text-slate-900">50 (Skors)</span>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl border ${meta.badge} text-xs leading-relaxed">
+                  <strong>Keterangan (${meta.label}):</strong> ${meta.desc}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-100 text-[11px]">
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <span class="font-bold text-slate-800 block">Seragam & Atribut</span>
+                  <span class="text-rose-600 font-bold">+5 Poin (Fokus)</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <span class="font-bold text-slate-800 block">Vape / Makeup / Kasar</span>
+                  <span class="text-amber-700 font-bold">+3 Poin</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <span class="font-bold text-slate-800 block">Terlambat Masuk</span>
+                  <span class="text-sky-700 font-bold">+2 Poin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Riwayat Pelanggaran -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">Riwayat Catatan Pelanggaran & Pemulihan</h3>
+            <p class="text-xs text-slate-500 mb-4">Seluruh catatan kedisiplinan Anda terhubung langsung dengan sistem Kesiswaan.</p>
+
+            ${s.violations.length === 0 ? `
+              <div class="text-center py-10 bg-emerald-50/60 rounded-2xl border border-dashed border-emerald-200">
+                <p class="text-3xl mb-2">🌟</p>
+                <p class="text-sm font-extrabold text-emerald-900">Alhamdulillah, Tidak Ada Catatan Pelanggaran!</p>
+                <p class="text-xs text-emerald-700 mt-1">Poin Anda 0/50 (Status AMAN). Terus pertahankan kedisiplinan.</p>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500 uppercase bg-slate-50">
+                      <th class="py-3 px-4 rounded-tl-xl">Tanggal</th>
+                      <th class="py-3 px-4">Pelanggaran & Pasal</th>
+                      <th class="py-3 px-4">Catatan Guru</th>
+                      <th class="py-3 px-4">Bobot</th>
+                      <th class="py-3 px-4 rounded-tr-xl">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${s.violations.map(v => `
+                      <tr class="hover:bg-slate-50">
+                        <td class="py-3.5 px-4 whitespace-nowrap text-slate-600">${new Date(v.tanggal).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })}</td>
+                        <td class="py-3.5 px-4">
+                          <span class="font-bold text-slate-900 block">${v.namaPelanggaran}</span>
+                          <span class="text-[11px] text-emerald-700 font-bold">${v.pasal} BPKM</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-600 max-w-xs">${v.catatan || '-'}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-extrabold border border-rose-200">+${v.poin} Poin</span>
+                        </td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                          <span class="px-2.5 py-1 rounded-full font-bold ${
+                            v.status.includes('Selesai') ? 'bg-emerald-100 text-emerald-800' :
+                            v.status.includes('Terkunci') ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+                          }">${v.status}</span>
+                        </td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function viewSiswaPemulihan() {
+      const s = getActiveStudent();
+
+      if (s.poin === 0 && !s.extraQuizAvailable) {
+        return `
+          <div class="bg-white rounded-3xl p-8 border border-emerald-200 text-center max-w-2xl mx-auto shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto mb-4">✅</div>
+            <h2 class="text-xl font-extrabold text-slate-900">Poin Anda Sudah Bersih (0 / 50 Poin)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              Anda tidak memiliki tanggungan kuis pemulihan maupun tugas pembinaan. Tetap patuhi BPKM SMA Islam Al Azhar 19!
+            </p>
+            <button type="button" onclick="navigateTab('siswa-home')" class="cursor-pointer mt-5 px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">
+              Kembali ke Beranda
+            </button>
+          </div>
+        `;
+      }
+
+      // Jalur 2: Poin >= 25 ATAU dalam tahap Kuis Tambahan sisa 10 poin
+      if (s.poin >= 25 || s.extraQuizAvailable || s.remediationTasks.some(t => t.status !== "Complete")) {
+        return `
+          <div class="space-y-6">
+            <div class="bg-gradient-to-r from-rose-900 to-rose-800 text-white rounded-3xl p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-rose-100 text-xs font-bold mb-2">
+                  🔒 JALUR PEMUTIHAN GURU / KESISWAAN / TANSE
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold">
+                  ${s.poin >= 25 ? 'Kuis Reguler Otomatis Terkunci (Poin ≥ 25)' : 'Tahap Akhir Pembersihan Sisa 10 Poin'}
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-100/90 mt-1 max-w-2xl">
+                  ${s.poin >= 25
+                    ? 'Temui Guru Kesiswaan / Tanse untuk menerima tugas hukuman pembinaan, unggah bukti foto paraf fisik, dan tunggu verifikasi Complete.'
+                    : 'Bukti paraf Anda sudah Complete sehingga poin turun menjadi 10. Kerjakan Kuis Tambahan di bawah ini agar poin kembali bersih menjadi 0!'}
+                </p>
+              </div>
+              <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center shrink-0">
+                <p class="text-xs text-rose-200">Total Poin</p>
+                <p class="text-3xl font-extrabold">${s.poin} <span class="text-sm font-normal">/ 50</span></p>
+              </div>
+            </div>
+
+            ${s.extraQuizAvailable && s.poin === 10 ? `
+              <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-400 rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold">🔓 TERBUKA: KUIS TAMBAHAN (10 &rarr; 0 POIN)</span>
+                  <h3 class="text-lg font-extrabold text-emerald-950 mt-2">Kuis Tambahan Pembersihan Akhir</h3>
+                  <p class="text-xs text-emerald-800 mt-1">Selesaikan kuis ini untuk menghapus sisa 10 poin Anda agar kembali bersih 0/50.</p>
+                </div>
+                <button type="button" onclick="launchQuizModal('EXTRA_10', 'Kuis Tambahan Pembersihan Sisa 10 Poin', 10)"
+                  class="cursor-pointer px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-lg shrink-0">
+                  Mulai Kuis Tambahan &rarr;
+                </button>
+              </div>
+            ` : ''}
+
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+              <h3 class="text-base font-extrabold text-slate-900 mb-4">Daftar Tugas Pemulihan dari Guru / Tanse</h3>
+              ${s.remediationTasks.length === 0 ? `
+                <div class="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-xs text-slate-600">
+                  Belum ada perintah tugas hukuman yang dikirim guru. Silakan segera menghadap Tim Tanse / Kesiswaan.
+                </div>
+              ` : `
+                <div class="space-y-4">
+                  ${s.remediationTasks.map(task => `
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                      <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                        <div>
+                          <span class="text-[11px] font-bold text-slate-400">ID: ${task.id} • ${new Date(task.tanggalBeri).toLocaleDateString('id-ID')}</span>
+                          <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${task.deskripsi}</h4>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                          task.status === 'Complete' ? 'bg-emerald-100 text-emerald-800' :
+                          task.status === 'Menunggu Verifikasi Guru' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'
+                        }">${task.status}</span>
+                      </div>
+
+                      ${task.status === 'Menunggu Bukti Paraf' ? `
+                        <div class="mt-4 pt-4 border-t border-slate-200">
+                          <label class="block text-xs font-bold text-slate-700 mb-2">Upload Foto Bukti Paraf Fisik Guru:</label>
+                          <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="file" accept="image/*" onchange="handleProofFileSelect(event, '${task.id}')"
+                              class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-50 file:text-sky-700 border border-slate-300 rounded-xl p-1.5 bg-white flex-1" />
+                            <button type="button" onclick="attachDemoProofSvg('${task.id}')"
+                              class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                              Gunakan Foto Paraf Demo
+                            </button>
+                            <button type="button" onclick="sendProofToTeacher('${task.id}')"
+                              class="cursor-pointer px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">
+                              Kirim Bukti Paraf
+                            </button>
+                          </div>
+                          <div id="proof-preview-wrap-${task.id}" class="mt-3 hidden">
+                            <img id="proof-preview-img-${task.id}" src="" alt="Preview Paraf" class="h-32 rounded-xl border border-slate-300 object-cover bg-white" />
+                          </div>
+                        </div>
+                      ` : ''}
+
+                      ${task.status === 'Menunggu Verifikasi Guru' ? `
+                        <div class="mt-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex items-center gap-4 text-xs text-sky-900">
+                          ${task.buktiFotoUrl ? `<img src="${task.buktiFotoUrl}" class="w-16 h-16 rounded-xl object-cover border border-sky-300 bg-white" />` : ''}
+                          <div>
+                            <p class="font-bold">Bukti Paraf Terkirim!</p>
+                            <p class="text-sky-700 mt-0.5">Menunggu Guru Kesiswaan / Tanse melakukan crosscheck dan menandainya <strong>Complete</strong>.</p>
+                          </div>
+                        </div>
+                      ` : ''}
+
+                      ${task.status === 'Complete' ? `
+                        <div class="mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                          <strong>Terverifikasi Complete!</strong> Poin Anda sudah turun ke 10. Kerjakan Kuis Tambahan di atas untuk kembali ke 0 poin.
+                        </div>
+                      ` : ''}
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      // Jalur 1: Kuis Mandiri (Total Poin 1 - 24)
+      const activeVios = s.violations.filter(v => !v.status.includes("Selesai"));
+      return `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white rounded-3xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold mb-2">
+                🎯 JALUR KUIS MANDIRI (TOTAL POIN &lt; 25)
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Paket Kuis Pemulihan (50 Soal per Pelanggaran)</h2>
+              <p class="text-xs sm:text-sm text-emerald-100/90 mt-1 max-w-2xl">
+                Selesaikan kuis 50 soal dalam batas waktu <strong>7 hari (1 minggu)</strong>. Jika melewati 1 minggu, poin bertambah <strong>+1 poin</strong> penalti per kategori yang belum dikerjakan.
+              </p>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center shrink-0">
+              <p class="text-xs text-emerald-200">Poin Anda</p>
+              <p class="text-3xl font-extrabold">${s.poin} <span class="text-sm font-normal">/ 50</span></p>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-amber-900">
+              <strong>Simulasi Uji Deadline 1 Minggu:</strong> Klik tombol di samping untuk menguji penambahan +1 poin penalti per kategori jika siswa telat mengerjakan kuis lebih dari 7 hari.
+            </p>
+            <button type="button" onclick="simulateOverduePenalty()"
+              class="cursor-pointer px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
+              ⏱️ Simulasi Lewati Deadline (+1 Minggu)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${activeVios.map(v => {
+              const daysLeft = Math.max(0, Math.ceil((new Date(v.deadline).getTime() - Date.now()) / 86400000));
+              const overdue = daysLeft <= 0 || v.penaltyApplied;
+              return `
+                <div class="bg-white rounded-3xl p-6 border ${overdue ? 'border-rose-300' : 'border-slate-200'} shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">${v.pasal} BPKM</span>
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold ${overdue ? 'bg-rose-100 text-rose-800' : 'bg-sky-50 text-sky-800'}">
+                        ${overdue ? '⚠️ Terlambat (+1 Penalti)' : `⏳ Sisa ${daysLeft} Hari`}
+                      </span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Kuis Pemulihan: ${v.namaPelanggaran}</h3>
+                    <p class="text-xs text-slate-500 mt-1">Catatan Guru: "${v.catatan}"</p>
+                    <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                      <div class="flex justify-between"><span class="text-slate-500">Jumlah Soal:</span><span class="font-bold">50 Soal Pilihan Ganda</span></div>
+                      <div class="flex justify-between"><span class="text-slate-500">Pengurangan Poin:</span><span class="font-bold text-emerald-700">-${v.poin} Poin</span></div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="launchQuizModal('${v.id}', '${v.namaPelanggaran.replace(/'/g, "")}', ${v.poin})"
+                    class="cursor-pointer mt-5 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition">
+                    Kerjakan Kuis 50 Soal (-${v.poin} Poin) &rarr;
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleProofFileSelect(event, taskId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        tempProofPreviews[taskId] = e.target.result;
+        document.getElementById(`proof-preview-img-${taskId}`).src = e.target.result;
+        document.getElementById(`proof-preview-wrap-${taskId}`).classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function attachDemoProofSvg(taskId) {
+      const svg = "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+          <rect width="400" height="200" fill="#f8fafc" stroke="#065f46" stroke-width="4" rx="14"/>
+          <text x="200" y="42" font-family="Arial" font-size="14" font-weight="bold" fill="#065f46" text-anchor="middle">BUKTI PARAF PEMBINAAN KESISWAAN</text>
+          <text x="200" y="64" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">SMA Islam Al Azhar 19</text>
+          <line x1="40" y1="80" x2="360" y2="80" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="200" y="108" font-family="Arial" font-size="12" fill="#1e293b" text-anchor="middle">Tugas hukuman pembinaan telah dilaksanakan.</text>
+          <path d="M145 155 Q175 115 200 150 T255 130" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+          <text x="200" y="182" font-family="Arial" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">PARAF & STEMPEL TIM TANSE</text>
+        </svg>
+      `);
+      tempProofPreviews[taskId] = svg;
+      document.getElementById(`proof-preview-img-${taskId}`).src = svg;
+      document.getElementById(`proof-preview-wrap-${taskId}`).classList.remove("hidden");
+      showToast("Foto Bukti Demo Siap", "Klik tombol 'Kirim Bukti Paraf' untuk mengirim ke guru.", "info");
+    }
+
+    function sendProofToTeacher(taskId) {
+      const s = getActiveStudent();
+      const task = s.remediationTasks.find(t => t.id === taskId);
+      if (!task) return;
+      if (!tempProofPreviews[taskId]) {
+        showToast("Pilih Foto Bukti", "Unggah foto bukti paraf fisik atau klik 'Gunakan Foto Paraf Demo'.", "warning");
+        return;
+      }
+      task.buktiFotoUrl = tempProofPreviews[taskId];
+      task.status = "Menunggu Verifikasi Guru";
+      saveDatabase();
+      pushToGoogleSheets("Tugas_Pemulihan", "UPLOAD_BUKTI_PARAF", { nisn: s.nisn, nama: s.nama, taskId }, `${s.nama} (${s.kelas}) mengirim bukti paraf tugas ${taskId}`);
+      showToast("Bukti Paraf Terkirim", "Menunggu verifikasi dari Guru Kesiswaan / Tanse.", "success");
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    function simulateOverduePenalty() {
+      const s = getActiveStudent();
+      let penaltyCount = 0;
+      s.violations.forEach(v => {
+        if (!v.status.includes("Selesai") && !v.penaltyApplied) {
+          v.penaltyApplied = true;
+          v.poin += 1;
+          penaltyCount++;
+        }
+      });
+      if (penaltyCount === 0) {
+        showToast("Penalti Sudah Diterapkan", "Seluruh kategori pelanggaran aktif sudah dikenakan penalti +1 poin.", "info");
+        return;
+      }
+      s.poin = Math.min(50, s.poin + penaltyCount);
+      if (s.poin >= 25) {
+        s.violations.forEach(v => { if (!v.status.includes("Selesai")) v.status = "Terkunci (Poin >= 25)"; });
+      }
+      saveDatabase();
+      pushToGoogleSheets("Pelanggaran", "PENALTI_DEADLINE_7_HARI", { nisn: s.nisn, nama: s.nama, penalti: penaltyCount, totalPoin: s.poin }, `${s.nama} melewati deadline 1 minggu (+${penaltyCount} poin)`);
+      showToast("Penalti Keterlambatan (+1/Kategori)", `Poin bertambah +${penaltyCount} menjadi ${s.poin}/50.`, "danger");
+      renderWorkspace();
+    }
+
+    // -----------------------------------------------------------------------
+    // E. MODAL KUIS INTERAKTIF 50 SOAL
+    // -----------------------------------------------------------------------
+    function launchQuizModal(violationId, title, pointReduction) {
+      const bank = db.bankSoal.length > 0 ? db.bankSoal : INITIAL_BANK_SOAL;
+      const questions = [];
+      for (let i = 0; i < 50; i++) {
+        const item = bank[i % bank.length];
+        questions.push({
+          num: i + 1,
+          q: `[Soal #${i + 1}] ${item.q}`,
+          opts: item.opts,
+          ans: item.ans
+        });
+      }
+      quizSession = {
+        violationId,
+        title,
+        pointReduction,
+        idx: 0,
+        answers: new Array(50).fill(null),
+        questions
+      };
+      drawQuizModal();
+    }
+
+    function drawQuizModal() {
+      const qz = quizSession;
+      const item = qz.questions[qz.idx];
+      const answered = qz.answers.filter(x => x !== null).length;
+
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+            <div>
+              <span class="text-[11px] font-bold text-emerald-700 uppercase">Kuis Pemulihan BPKM (50 Soal)</span>
+              <h3 class="text-base font-extrabold text-slate-900">${qz.title}</h3>
+            </div>
+            <button type="button" onclick="closeModal()" class="cursor-pointer w-8 h-8 rounded-xl bg-slate-100 font-bold">&times;</button>
+          </div>
+
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="font-semibold text-slate-600">Nomor ${qz.idx + 1} dari 50</span>
+            <span class="font-bold text-emerald-700">Terjawab: ${answered} / 50 Soal</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+            <div class="h-full bg-emerald-600 transition-all" style="width: ${(answered / 50) * 100}%"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-4">
+            <p class="text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          </div>
+
+          <div class="space-y-2 mb-5">
+            ${item.opts.map((opt, i) => {
+              const isSel = qz.answers[qz.idx] === i;
+              return `
+                <button type="button" onclick="pickQuizAnswer(${i})"
+                  class="cursor-pointer w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition flex items-center gap-3 ${
+                    isSel ? 'bg-emerald-50 border-emerald-600 text-emerald-950 font-bold' : 'bg-white border-slate-200 hover:border-slate-300'
+                  }">
+                  <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold ${isSel ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${String.fromCharCode(65 + i)}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+            <div class="flex gap-2">
+              <button type="button" onclick="stepQuiz(-1)" ${qz.idx === 0 ? 'disabled' : ''} class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold disabled:opacity-40">&larr; Prev</button>
+              <button type="button" onclick="stepQuiz(1)" ${qz.idx === 49 ? 'disabled' : ''} class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold disabled:opacity-40">Next &rarr;</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="fillAll50AnswersDemo()" class="cursor-pointer px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold">
+                ⚡ Simulasi Jawab 50 Soal
+              </button>
+              <button type="button" onclick="finishQuizSubmission()" class="cursor-pointer px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">
+                Selesai (-${qz.pointReduction} Poin)
+              </button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function pickQuizAnswer(optIndex) {
+      quizSession.answers[quizSession.idx] = optIndex;
+      if (quizSession.idx < 49) quizSession.idx++;
+      drawQuizModal();
+    }
+
+    function stepQuiz(delta) {
+      const next = quizSession.idx + delta;
+      if (next >= 0 && next < 50) {
+        quizSession.idx = next;
+        drawQuizModal();
+      }
+    }
+
+    function fillAll50AnswersDemo() {
+      quizSession.questions.forEach((q, idx) => {
+        quizSession.answers[idx] = q.ans;
+      });
+      quizSession.idx = 49;
+      drawQuizModal();
+      showToast("50 Soal Terjawab", "Semua 50 soal terisi benar. Klik tombol 'Selesai' untuk mengurangi poin.", "info");
+    }
+
+    function finishQuizSubmission() {
+      const count = quizSession.answers.filter(a => a !== null).length;
+      if (count < 50) {
+        showToast("Belum Lengkap 50 Soal", `Baru ${count}/50 soal terjawab. Klik 'Simulasi Jawab 50 Soal' untuk pengujian cepat.`, "warning");
+        return;
+      }
+
+      const s = getActiveStudent();
+      const red = quizSession.pointReduction;
+
+      if (quizSession.violationId === "EXTRA_10") {
+        s.poin = 0;
+        s.extraQuizAvailable = false;
+        s.violations.forEach(v => v.status = "Selesai (Pemutihan & Kuis Lulus)");
+      } else {
+        const v = s.violations.find(x => x.id === quizSession.violationId);
+        if (v) {
+          v.status = "Selesai (Kuis Lulus)";
+          s.poin = Math.max(0, s.poin - v.poin);
+        }
+      }
+
+      saveDatabase();
+      pushToGoogleSheets("Pemulihan_Kuis", "KUIS_50_SOAL_LULUS", { nisn: s.nisn, nama: s.nama, pengurangan: red, sisaPoin: s.poin }, `${s.nama} (${s.kelas}) lulus kuis (-${red} poin) -> Sisa: ${s.poin}/50`);
+      closeModal();
+      showToast("Kuis Lulus!", `Poin berkurang -${red} poin. Total poin Anda sekarang: ${s.poin}/50.`, "success");
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    // -----------------------------------------------------------------------
+    // F. E-BOOK BPKM PASAL 1-14 (PENCARIAN KATA KUNCI REAL-TIME)
+    // -----------------------------------------------------------------------
+    function viewEbookBpkm() {
+      const list = db.ebookPasal;
+      const cats = ["Semua", ...new Set(list.map(p => p.kategori))];
+      const q = searchEbookText.toLowerCase();
+      const filtered = list.filter(p => {
+        const matchCat = filterEbookCat === "Semua" || p.kategori === filterEbookCat;
+        const matchQ = p.pasal.toLowerCase().includes(q) || p.judul.toLowerCase().includes(q) || p.isi.toLowerCase().includes(q) || p.poinInfo.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-r from-teal-900 to-emerald-900 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-bold mb-2">
+              📖 BUKU PEDOMAN KEDISIPLINAN MURID (BPKM)
+            </span>
+            <h2 class="text-2xl font-extrabold">E-Book Tata Tertib SMA Islam Al Azhar 19 (${list.length} Pasal)</h2>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-1 max-w-2xl">
+              Gunakan kolom pencarian kata kunci untuk memeriksa aturan yang diperbolehkan, larangan, serta rincian bobot poin sanksi tiap pasal.
+            </p>
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+              <input type="text" value="${searchEbookText}" oninput="searchEbookText=this.value; renderWorkspace();"
+                placeholder="Cari kata kunci aturan... (misal: seragam, vape, makeup, terlambat, skors)"
+                class="flex-1 px-4 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm outline-none" />
+              <select onchange="filterEbookCat=this.value; renderWorkspace();"
+                class="px-4 py-3 rounded-2xl bg-emerald-800 border border-emerald-600 text-white text-xs sm:text-sm font-bold outline-none">
+                ${cats.map(c => `<option value="${c}" ${c === filterEbookCat ? 'selected' : ''}>Kategori: ${c}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.length === 0 ? `
+              <div class="md:col-span-2 bg-white rounded-3xl p-8 text-center border border-slate-200 text-xs text-slate-600">
+                Pasal tidak ditemukan untuk kata kunci "<strong>${searchEbookText}</strong>".
+              </div>
+            ` : filtered.map(p => `
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-emerald-400 transition shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-3 py-1 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">${p.pasal}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">Bobot: ${p.poinInfo}</span>
+                  </div>
+                  <h3 class="text-base font-extrabold text-slate-900 mb-2">${p.judul}</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">${p.isi}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-[11px] text-slate-400">
+                  <span>Kategori: <strong class="text-slate-600">${p.kategori}</strong></span>
+                  <span>BPKM Al Azhar 19</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // G. PORTAL GURU / KESISWAAN / TANSE
+    // -----------------------------------------------------------------------
+    function viewGuruHome() {
+      const totalSiswa = db.students.length;
+      const kritis = db.students.filter(s => s.poin >= 25);
+      const peringatan = db.students.filter(s => s.poin >= 1 && s.poin < 25);
+      const totalVio = db.students.reduce((sum, s) => sum + s.violations.length, 0);
+      const waitingProof = db.students.reduce((sum, s) => sum + s.remediationTasks.filter(t => t.status === "Menunggu Verifikasi Guru").length, 0);
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-r from-blue-900 via-sky-900 to-teal-900 text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-sky-200 text-xs font-bold mb-2">🛡️ PANEL KESISWAAN & TIM TANSE</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Dashboard Pemantauan Karakter & Kedisiplinan</h2>
+              <p class="text-xs sm:text-sm text-sky-100/90 mt-1">Pantau pelanggaran harian, tindak lanjuti siswa kritis (poin &ge; 25), dan verifikasi bukti pemulihan.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" onclick="navigateTab('guru-input')" class="cursor-pointer px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow">
+                + Input Pelanggaran
+              </button>
+              <button type="button" onclick="navigateTab('guru-pemulihan')" class="cursor-pointer px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20">
+                Verifikasi Bukti (${waitingProof})
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Total Pelanggaran Tercatat</p>
+              <p class="text-3xl font-extrabold text-slate-900 mt-1">${totalVio}</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Total Siswa Terpantau</p>
+              <p class="text-3xl font-extrabold text-emerald-700 mt-1">${totalSiswa}</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-amber-200 shadow-sm">
+              <p class="text-xs font-semibold text-amber-700">Status Peringatan (1–24 Poin)</p>
+              <p class="text-3xl font-extrabold text-amber-600 mt-1">${peringatan.length}</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-rose-300 shadow-sm bg-rose-50/30">
+              <p class="text-xs font-bold text-rose-700">Siswa Kritis (Poin &ge; 25)</p>
+              <p class="text-3xl font-extrabold text-rose-700 mt-1">${kritis.length}</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-rose-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-extrabold text-rose-900">🚨 Daftar Siswa Kritis (Poin &ge; 25) — Butuh Pembinaan Segera</h3>
+              <button type="button" onclick="navigateTab('guru-pemulihan')" class="cursor-pointer text-xs font-bold text-sky-700 hover:underline">Kelola Pemutihan &rarr;</button>
+            </div>
+            ${kritis.length === 0 ? `
+              <div class="p-6 text-center bg-emerald-50 rounded-2xl text-xs text-emerald-800 font-bold">Tidak ada siswa kritis saat ini.</div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-rose-50 text-rose-900 border-b border-rose-200 uppercase">
+                      <th class="py-3 px-4">Nama Siswa</th>
+                      <th class="py-3 px-4">Kelas</th>
+                      <th class="py-3 px-4">Poin</th>
+                      <th class="py-3 px-4">Status Tugas</th>
+                      <th class="py-3 px-4 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${kritis.map(st => {
+                      const t = st.remediationTasks[st.remediationTasks.length - 1];
+                      return `
+                        <tr>
+                          <td class="py-3 px-4 font-bold text-slate-900">${st.nama} <span class="block text-[11px] font-normal text-slate-500">NISN: ${st.nisn}</span></td>
+                          <td class="py-3 px-4 font-bold">${st.kelas}</td>
+                          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-extrabold">${st.poin} / 50</span></td>
+                          <td class="py-3 px-4">${t ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">${t.status}</span>` : '<span class="text-rose-600 font-bold">Belum diberi tugas</span>'}</td>
+                          <td class="py-3 px-4 text-right">
+                            <button type="button" onclick="navigateTab('guru-pemulihan')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-sky-700 text-white font-bold">Tindak Lanjuti</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function viewGuruInput() {
+      const classes = [...new Set(db.students.map(s => s.kelas))].sort();
+      return `
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div class="pb-4 border-b border-slate-100 mb-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-1">📝 INPUT PELANGGARAN REAL-TIME</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Form Pencatatan Pelanggaran & Kronologi Guru</h2>
+            <p class="text-xs text-slate-500 mt-1">Poin siswa langsung bertambah secara real-time dan tersimpan ke Google Sheets.</p>
+          </div>
+          <form onsubmit="submitNewViolation(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">1. Pilih Kelas</label>
+                <select id="sel-vio-kelas" onchange="populateStudentsByClass()" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">-- Pilih Kelas --</option>
+                  ${classes.map(c => `<option value="${c}">Kelas ${c}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. Pilih Nama Siswa</label>
+                <select id="sel-vio-nisn" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">3. Jenis Pelanggaran (Sesuai Pasal BPKM)</label>
+              <select id="sel-vio-jenis" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white">
+                ${db.jenisPelanggaran.map(j => `<option value="${j.id}">[${j.pasal}] ${j.nama} (+${j.poin} Poin)</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Catatan Khusus / Kronologi</label>
+              <textarea id="txt-vio-catatan" rows="3" required placeholder="Tuliskan kronologi singkat pelanggaran siswa..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div class="pt-2 flex justify-end">
+              <button type="submit" class="cursor-pointer px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg">
+                Simpan Pelanggaran & Tambah Poin
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function populateStudentsByClass() {
+      const kls = document.getElementById("sel-vio-kelas").value;
+      const sel = document.getElementById("sel-vio-nisn");
+      const list = db.students.filter(s => s.kelas === kls);
+      sel.innerHTML = list.length === 0
+        ? `<option value="">-- Tidak ada siswa --</option>`
+        : list.map(s => `<option value="${s.nisn}">${s.nama} (Poin saat ini: ${s.poin}/50)</option>`).join("");
+    }
+
+    function submitNewViolation(e) {
+      e.preventDefault();
+      const nisn = document.getElementById("sel-vio-nisn").value;
+      const jenisId = document.getElementById("sel-vio-jenis").value;
+      const catatan = document.getElementById("txt-vio-catatan").value.trim();
+      const stu = db.students.find(s => s.nisn === nisn);
+      const jns = db.jenisPelanggaran.find(j => j.id === jenisId);
+      if (!stu || !jns) return;
+
+      stu.poin = Math.min(50, stu.poin + jns.poin);
+      stu.violations.unshift({
+        id: "VIO-" + Math.floor(100 + Math.random() * 900),
+        jenisId: jns.id,
+        namaPelanggaran: jns.nama,
+        pasal: jns.pasal,
+        poin: jns.poin,
+        catatan,
+        tanggal: new Date().toISOString(),
+        deadline: new Date(Date.now() + 7 * 86400000).toISOString(),
+        status: stu.poin >= 25 ? "Terkunci (Poin >= 25)" : "Belum Dikerjakan",
+        penaltyApplied: false
+      });
+
+      if (stu.poin >= 25) {
+        stu.violations.forEach(v => { if (!v.status.includes("Selesai")) v.status = "Terkunci (Poin >= 25)"; });
+      }
+
+      saveDatabase();
+      pushToGoogleSheets("Pelanggaran", "INPUT_PELANGGARAN", { nisn: stu.nisn, nama: stu.nama, kelas: stu.kelas, pelanggaran: jns.nama, poin: jns.poin, totalPoin: stu.poin }, `${stu.nama} (${stu.kelas}) +${jns.poin} Poin (${jns.nama}) -> Total: ${stu.poin}/50`);
+      showToast("Pelanggaran Tersimpan", `Poin ${stu.nama} bertambah +${jns.poin} menjadi ${stu.poin}/50.`, stu.poin >= 25 ? "danger" : "success");
+      document.getElementById("txt-vio-catatan").value = "";
+      populateStudentsByClass();
+    }
+
+    function viewGuruRekap() {
+      const classes = ["Semua", ...new Set(db.students.map(s => s.kelas))].sort();
+      const filtered = filterKelasRekap === "Semua" ? db.students : db.students.filter(s => s.kelas === filterKelasRekap);
+
+      return `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 mb-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-bold mb-1">🏫 REKAP PER KELAS</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Statistik & Rincian Pelanggaran Siswa Per Kelas</h2>
+            </div>
+            <select onchange="filterKelasRekap=this.value; renderWorkspace();" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              ${classes.map(c => `<option value="${c}" ${c === filterKelasRekap ? 'selected' : ''}>${c === 'Semua' ? 'Semua Kelas' : 'Kelas ' + c}</option>`).join("")}
+            </select>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                  <th class="py-3 px-4">Nama Siswa</th>
+                  <th class="py-3 px-4">Kelas</th>
+                  <th class="py-3 px-4">Total Poin</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Rincian Pelanggaran</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filtered.map(s => {
+                  const meta = getPointStatusMeta(s.poin);
+                  return `
+                    <tr>
+                      <td class="py-3.5 px-4 font-bold text-slate-900">${s.nama} <span class="block text-[11px] font-normal text-slate-400">NISN: ${s.nisn}</span></td>
+                      <td class="py-3.5 px-4 font-bold text-emerald-800">${s.kelas}</td>
+                      <td class="py-3.5 px-4 font-extrabold ${meta.text}">${s.poin} / 50</td>
+                      <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${meta.badge}">${meta.label}</span></td>
+                      <td class="py-3.5 px-4 text-slate-600">
+                        ${s.violations.length === 0 ? '<span class="text-emerald-700 font-semibold">Bersih (0 catatan)</span>' : s.violations.map(v => `<div>• <strong>${v.namaPelanggaran}</strong> (+${v.poin}) — ${v.status}</div>`).join("")}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewGuruPemulihan() {
+      const kritis = db.students.filter(s => s.poin >= 25);
+      const waitingProofs = [];
+      db.students.forEach(s => {
+        s.remediationTasks.forEach(t => {
+          if (t.status === "Menunggu Verifikasi Guru") waitingProofs.push({ student: s, task: t });
+        });
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 border border-sky-200 shadow-sm">
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1">✅ Verifikasi Bukti Foto Paraf Siswa (${waitingProofs.length})</h2>
+            <p class="text-xs text-slate-500 mb-4">Klik <strong>Verify & Complete</strong> jika bukti paraf sesuai agar poin siswa turun ke <strong>10 poin</strong> dan Kuis Tambahan terbuka.</p>
+            ${waitingProofs.length === 0 ? `
+              <div class="p-6 text-center bg-slate-50 rounded-2xl text-xs text-slate-500">Belum ada bukti foto paraf yang menunggu verifikasi.</div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${waitingProofs.map(({ student, task }) => `
+                  <div class="p-4 rounded-2xl border border-sky-200 bg-sky-50/40 flex flex-col justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-extrabold text-slate-900">${student.nama} (${student.kelas}) — Poin: ${student.poin}/50</p>
+                      <p class="text-xs text-slate-700 mt-2 bg-white p-3 rounded-xl border border-slate-200">${task.deskripsi}</p>
+                      ${task.buktiFotoUrl ? `<img src="${task.buktiFotoUrl}" class="mt-3 w-full max-h-44 object-contain rounded-xl border border-slate-300 bg-white p-1" />` : ''}
+                    </div>
+                    <button type="button" onclick="approveProofComplete('${student.nisn}', '${task.id}')"
+                      class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">
+                      ✓ Verify & Complete (Turunkan ke 10 Poin)
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1">📋 Kirim Perintah Tugas Hukuman (Siswa Poin &ge; 25)</h2>
+            <p class="text-xs text-slate-500 mb-4">Pilih siswa kritis dan tuliskan deskripsi tugas pembinaan fisik/karakter.</p>
+            ${kritis.length === 0 ? `
+              <div class="p-6 text-center bg-emerald-50 rounded-2xl text-xs text-emerald-800 font-bold">Tidak ada siswa dengan poin &ge; 25 saat ini.</div>
+            ` : `
+              <form onsubmit="assignRemediationToStudent(event)" class="space-y-4 max-w-2xl">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Siswa Kritis (Poin &ge; 25)</label>
+                  <select id="sel-rem-nisn" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white font-bold">
+                    ${kritis.map(s => `<option value="${s.nisn}">${s.nama} (${s.kelas}) — ${s.poin}/50 Poin</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Tugas Hukuman Pembinaan</label>
+                  <textarea id="txt-rem-desc" rows="3" required placeholder="Contoh: Membersihkan taman masjid 1 jam & menyetorkan hafalan surah pendek." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"></textarea>
+                </div>
+                <button type="submit" class="cursor-pointer px-5 py-3 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold shadow">
+                  Beri Tugas ke Siswa
+                </button>
+              </form>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function assignRemediationToStudent(e) {
+      e.preventDefault();
+      const nisn = document.getElementById("sel-rem-nisn").value;
+      const desc = document.getElementById("txt-rem-desc").value.trim();
+      const stu = db.students.find(s => s.nisn === nisn);
+      if (!stu) return;
+
+      const tId = "TSK-" + Math.floor(100 + Math.random() * 900);
+      stu.remediationTasks.push({
+        id: tId,
+        deskripsi: desc,
+        poinPemulihan: Math.max(0, stu.poin - 10),
+        tanggalBeri: new Date().toISOString(),
+        status: "Menunggu Bukti Paraf",
+        buktiFotoUrl: ""
+      });
+      saveDatabase();
+      pushToGoogleSheets("Tugas_Pemulihan", "BERI_TUGAS_HUKUMAN", { nisn: stu.nisn, nama: stu.nama, taskId: tId, deskripsi: desc }, `Guru mengirim tugas ${tId} kepada ${stu.nama} (${stu.kelas})`);
+      showToast("Tugas Pemulihan Terkirim", `Tugas berhasil dikirim ke akun ${stu.nama}.`, "success");
+      renderWorkspace();
+    }
+
+    function approveProofComplete(nisn, taskId) {
+      const stu = db.students.find(s => s.nisn === nisn);
+      if (!stu) return;
+      const task = stu.remediationTasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      task.status = "Complete";
+      stu.poin = 10;
+      stu.extraQuizAvailable = true;
+      saveDatabase();
+      pushToGoogleSheets("Tugas_Pemulihan", "VERIFIKASI_COMPLETE_10_POIN", { nisn: stu.nisn, nama: stu.nama, taskId, poinBaru: 10 }, `Bukti paraf ${stu.nama} diverifikasi Complete -> Poin turun ke 10 & Kuis Tambahan terbuka`);
+      showToast("Verifikasi Complete!", `Poin ${stu.nama} turun menjadi 10 dan Kuis Tambahan kini terbuka.`, "success");
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    // -----------------------------------------------------------------------
+    // H. PORTAL ADMIN SEKOLAH (RINGKASAN, CRUD SISWA, GURU, PASAL, BANK SOAL)
+    // -----------------------------------------------------------------------
+    function viewAdminHome() {
+      const totalSiswa = db.students.length;
+      const totalGuru = db.teachers.length;
+      const totalPoin = db.students.reduce((sum, s) => sum + s.poin, 0);
+      const avgPoin = totalSiswa > 0 ? (totalPoin / totalSiswa).toFixed(1) : "0.0";
+      const kritisCount = db.students.filter(s => s.poin >= 25).length;
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-amber-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold mb-2">
+                👑 PORTAL SUPER ADMIN • SMA ISLAM AL AZHAR 19
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Pusat Kendali Master Data & Tata Tertib BPKM</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+                Kelola Data Siswa, Akun Guru/Tanse, Pasal E-Book & Bobot Poin, Bank Soal Kuis, serta Sinkronisasi Google Sheets.
+              </p>
+            </div>
+            <button type="button" onclick="syncFullMasterSheets()"
+              class="cursor-pointer px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-lg shrink-0">
+              🔄 Sinkronisasi Full Master ke Sheets
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Total Siswa Terdaftar</p>
+              <p class="text-3xl font-extrabold text-slate-900 mt-1">${totalSiswa}</p>
+              <button type="button" onclick="navigateTab('admin-siswa')" class="cursor-pointer mt-2 text-[11px] font-bold text-emerald-700 hover:underline">Kelola Data Siswa &rarr;</button>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Akun Guru / Tanse</p>
+              <p class="text-3xl font-extrabold text-blue-900 mt-1">${totalGuru}</p>
+              <button type="button" onclick="navigateTab('admin-guru')" class="cursor-pointer mt-2 text-[11px] font-bold text-sky-700 hover:underline">Kelola Akun Guru &rarr;</button>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-amber-200 shadow-sm">
+              <p class="text-xs font-semibold text-amber-800">Rata-rata Poin Sekolah</p>
+              <p class="text-3xl font-extrabold text-amber-600 mt-1">${avgPoin} <span class="text-sm font-normal text-slate-400">/ 50</span></p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-rose-300 shadow-sm bg-rose-50/30">
+              <p class="text-xs font-bold text-rose-800">Siswa Kritis (Poin &ge; 25)</p>
+              <p class="text-3xl font-extrabold text-rose-700 mt-1">${kritisCount}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-2.5">
+              <h3 class="text-base font-extrabold text-slate-900 mb-2">Navigasi Cepat Modul Admin</h3>
+              <button type="button" onclick="navigateTab('admin-siswa')" class="cursor-pointer w-full p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 text-left transition flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-900">1. Manajemen Data Siswa (CRUD & Reset Semester)</p>
+                  <p class="text-[11px] text-slate-500">Tambah siswa, ubah kelas, koreksi poin, atau reset semester</p>
+                </div>
+                <span class="text-emerald-700 font-bold">&rarr;</span>
+              </button>
+              <button type="button" onclick="navigateTab('admin-guru')" class="cursor-pointer w-full p-3.5 rounded-2xl border border-slate-200 hover:border-sky-500 hover:bg-sky-50/40 text-left transition flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-900">2. Manajemen Akun Guru / Kesiswaan / Tanse</p>
+                  <p class="text-[11px] text-slate-500">Kelola akun & jabatan pembina kedisiplinan</p>
+                </div>
+                <span class="text-sky-700 font-bold">&rarr;</span>
+              </button>
+              <button type="button" onclick="navigateTab('admin-pasal')" class="cursor-pointer w-full p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/40 text-left transition flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-900">3. Manajemen Pasal E-Book & Bobot Poin</p>
+                  <p class="text-[11px] text-slate-500">Atur bobot poin pelanggaran & isi pasal BPKM</p>
+                </div>
+                <span class="text-amber-700 font-bold">&rarr;</span>
+              </button>
+              <button type="button" onclick="navigateTab('admin-soal')" class="cursor-pointer w-full p-3.5 rounded-2xl border border-slate-200 hover:border-purple-500 hover:bg-purple-50/40 text-left transition flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-900">4. Manajemen Bank Soal Kuis Pemulihan</p>
+                  <p class="text-[11px] text-slate-500">Tambah, edit, atau hapus soal kuis pemulihan</p>
+                </div>
+                <span class="text-purple-700 font-bold">&rarr;</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-extrabold text-slate-900">Audit Log Aktivitas Sistem Terbaru</h3>
+                <button type="button" onclick="navigateTab('sheets-db')" class="cursor-pointer text-xs font-bold text-emerald-700 hover:underline">Lihat Google Sheets &rarr;</button>
+              </div>
+              <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                ${db.sheetLogs.slice(0, 8).map(log => `
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs flex items-start justify-between gap-3">
+                    <div>
+                      <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px] mr-1.5">${log.sheetName}</span>
+                      <span class="font-bold text-slate-800">${log.aksi}</span>
+                      <p class="text-slate-600 mt-1">${log.detail}</p>
+                    </div>
+                    <span class="text-[10px] text-slate-400 whitespace-nowrap">${log.timestamp}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function syncFullMasterSheets() {
+      pushToGoogleSheets("Siswa", "SYNC_FULL_MASTER", { totalSiswa: db.students.length, totalGuru: db.teachers.length }, `Admin menyinkronkan ${db.students.length} data siswa & master ke Google Sheets`);
+      showToast("Sinkronisasi Master Berhasil", "Seluruh data master telah disinkronkan ke Google Sheets.", "success");
+      renderWorkspace();
+    }
+
+    // --- ADMIN CRUD SISWA ---
+    function viewAdminSiswa() {
+      const classes = ["Semua", ...new Set(db.students.map(s => s.kelas))].sort();
+      const q = searchAdminSiswa.toLowerCase();
+      const filtered = db.students.filter(s => {
+        const matchCls = filterAdminSiswaKelas === "Semua" || s.kelas === filterAdminSiswaKelas;
+        const matchQ = s.nama.toLowerCase().includes(q) || s.nisn.toLowerCase().includes(q);
+        return matchCls && matchQ;
+      });
+
+      return `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-1">🎓 MASTER DATA SISWA</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Manajemen Data Siswa & Koreksi Poin</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openModalStudentForm()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">
+                + Tambah Siswa Baru
+              </button>
+              <button type="button" onclick="openModalResetSemester()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold">
+                🔄 Reset Poin Semester Baru
+              </button>
+            </div>
+          </div>
+
+          <div class="my-4 flex flex-col sm:flex-row gap-3">
+            <input type="text" value="${searchAdminSiswa}" oninput="searchAdminSiswa=this.value; renderWorkspace();"
+              placeholder="Cari nama siswa atau NISN..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none" />
+            <select onchange="filterAdminSiswaKelas=this.value; renderWorkspace();" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-bold">
+              ${classes.map(c => `<option value="${c}" ${c === filterAdminSiswaKelas ? 'selected' : ''}>${c === 'Semua' ? 'Semua Kelas' : 'Kelas ' + c}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                  <th class="py-3 px-4">NISN</th>
+                  <th class="py-3 px-4">Nama Siswa</th>
+                  <th class="py-3 px-4">Kelas</th>
+                  <th class="py-3 px-4">Password</th>
+                  <th class="py-3 px-4">Poin</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filtered.map(s => {
+                  const meta = getPointStatusMeta(s.poin);
+                  return `
+                    <tr>
+                      <td class="py-3 px-4 font-mono text-slate-600">${s.nisn}</td>
+                      <td class="py-3 px-4 font-bold text-slate-900">${s.nama}</td>
+                      <td class="py-3 px-4 font-bold">${s.kelas}</td>
+                      <td class="py-3 px-4 font-mono text-slate-500">${s.password}</td>
+                      <td class="py-3 px-4 font-extrabold ${meta.text}">${s.poin} / 50</td>
+                      <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${meta.badge}">${meta.label}</span></td>
+                      <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                        <button type="button" onclick="openModalStudentForm('${s.nisn}')" class="cursor-pointer px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold">Edit</button>
+                        <button type="button" onclick="confirmDeleteStudentModal('${s.nisn}')" class="cursor-pointer px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold">Hapus</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openModalStudentForm(editNisn = "") {
+      const stu = editNisn ? db.students.find(s => s.nisn === editNisn) : null;
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">${stu ? 'Edit Data & Poin Siswa' : 'Tambah Siswa Baru'}</h3>
+            <button type="button" onclick="closeModal()" class="cursor-pointer w-8 h-8 rounded-xl bg-slate-100 font-bold">&times;</button>
+          </div>
+          <form onsubmit="saveStudentForm(event, '${editNisn}')" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">NISN (Username)</label>
+                <input type="text" id="f-stu-nisn" required ${stu ? 'readonly' : ''} value="${stu ? stu.nisn : ''}" placeholder="0061234505"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 ${stu ? 'bg-slate-100 text-slate-500' : ''}" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Kelas</label>
+                <input type="text" id="f-stu-kelas" required value="${stu ? stu.kelas : '11 A'}" placeholder="11 A"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+              <input type="text" id="f-stu-nama" required value="${stu ? stu.nama : ''}" placeholder="Nama lengkap siswa"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Password Login</label>
+                <input type="text" id="f-stu-pass" required value="${stu ? stu.password : 'siswa123'}"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Poin (0–50)</label>
+                <input type="number" id="f-stu-poin" min="0" max="50" required value="${stu ? stu.poin : 0}"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold" />
+              </div>
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="cursor-pointer px-4 py-2.5 rounded-xl border border-slate-300 font-bold">Batal</button>
+              <button type="submit" class="cursor-pointer px-5 py-2.5 rounded-xl bg-emerald-700 text-white font-bold">Simpan Siswa</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveStudentForm(e, editNisn) {
+      e.preventDefault();
+      const nisn = document.getElementById("f-stu-nisn").value.trim();
+      const kelas = document.getElementById("f-stu-kelas").value.trim();
+      const nama = document.getElementById("f-stu-nama").value.trim();
+      const password = document.getElementById("f-stu-pass").value.trim();
+      const poin = Math.min(50, Math.max(0, parseInt(document.getElementById("f-stu-poin").value, 10) || 0));
+
+      if (editNisn) {
+        const stu = db.students.find(s => s.nisn === editNisn);
+        if (stu) {
+          Object.assign(stu, { kelas, nama, password, poin });
+          if (poin === 0) stu.extraQuizAvailable = false;
+          pushToGoogleSheets("Siswa", "ADMIN_EDIT_SISWA", { nisn, nama, kelas, poin }, `Admin mengubah data siswa ${nama} (${kelas}) -> Poin: ${poin}`);
+          showToast("Data Siswa Diperbarui", `Data ${nama} berhasil disimpan.`, "success");
+        }
+      } else {
+        if (db.students.some(s => s.nisn === nisn)) {
+          showToast("NISN Sudah Terdaftar", "Gunakan NISN lain yang belum terdaftar.", "danger");
+          return;
+        }
+        db.students.push({ nisn, password, nama, kelas, poin, violations: [], remediationTasks: [], extraQuizAvailable: false });
+        pushToGoogleSheets("Siswa", "ADMIN_TAMBAH_SISWA", { nisn, nama, kelas, poin }, `Admin menambah siswa baru: ${nama} (${kelas})`);
+        showToast("Siswa Baru Ditambahkan", `${nama} (${kelas}) berhasil didaftarkan.`, "success");
+      }
+
+      saveDatabase();
+      closeModal();
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    function confirmDeleteStudentModal(nisn) {
+      const stu = db.students.find(s => s.nisn === nisn);
+      if (!stu) return;
+      openModal(`
+        <div class="text-center p-2">
+          <p class="text-3xl mb-2">⚠️</p>
+          <h3 class="text-base font-extrabold text-slate-900">Hapus Data Siswa?</h3>
+          <p class="text-xs text-slate-600 mt-1">Hapus permanen data <strong>${stu.nama} (${stu.kelas})</strong>?</p>
+          <div class="mt-5 flex justify-center gap-2">
+            <button type="button" onclick="closeModal()" class="cursor-pointer px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">Batal</button>
+            <button type="button" onclick="executeDeleteStudent('${nisn}')" class="cursor-pointer px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold">Ya, Hapus</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeDeleteStudent(nisn) {
+      db.students = db.students.filter(s => s.nisn !== nisn);
+      saveDatabase();
+      pushToGoogleSheets("Siswa", "ADMIN_HAPUS_SISWA", { nisn }, `Admin menghapus siswa NISN ${nisn}`);
+      closeModal();
+      showToast("Siswa Dihapus", "Data siswa telah dihapus.", "warning");
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    function openModalResetSemester() {
+      openModal(`
+        <div class="text-center p-2">
+          <p class="text-3xl mb-2">🔄</p>
+          <h3 class="text-base font-extrabold text-slate-900">Reset Poin Semua Siswa (Semester Baru)?</h3>
+          <p class="text-xs text-slate-600 mt-2">Seluruh ${db.students.length} siswa akan dikembalikan ke <strong>0/50 Poin (AMAN)</strong> untuk memulai semester baru.</p>
+          <div class="mt-5 flex justify-center gap-2">
+            <button type="button" onclick="closeModal()" class="cursor-pointer px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold">Batal</button>
+            <button type="button" onclick="executeResetSemester()" class="cursor-pointer px-5 py-2.5 rounded-xl bg-rose-700 text-white text-xs font-bold">Ya, Reset Semua ke 0</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeResetSemester() {
+      db.students.forEach(s => {
+        s.poin = 0;
+        s.violations = [];
+        s.remediationTasks = [];
+        s.extraQuizAvailable = false;
+      });
+      saveDatabase();
+      pushToGoogleSheets("Log_Admin", "RESET_POIN_SEMESTER", { totalSiswa: db.students.length }, "Admin mereset poin seluruh siswa ke 0/50 (Semester Baru)");
+      closeModal();
+      showToast("Reset Semester Berhasil", "Semua siswa kini berstatus AMAN (0/50 Poin).", "success");
+      renderWorkspace();
+    }
+
+    // --- ADMIN CRUD GURU / TANSE ---
+    function viewAdminGuru() {
+      return `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 mb-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-bold mb-1">👨‍🏫 AKUN GURU / KESISWAAN / TANSE</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Manajemen Akun Pendidik & Tim Tanse</h2>
+            </div>
+            <button type="button" onclick="openModalGuruForm()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-xs font-bold shadow">
+              + Tambah Akun Guru / Tanse
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                  <th class="py-3 px-4">Username / NIP</th>
+                  <th class="py-3 px-4">Nama Lengkap</th>
+                  <th class="py-3 px-4">Jabatan</th>
+                  <th class="py-3 px-4">Password</th>
+                  <th class="py-3 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${db.teachers.map(t => `
+                  <tr>
+                    <td class="py-3.5 px-4 font-mono font-bold text-sky-900">${t.nip}</td>
+                    <td class="py-3.5 px-4 font-bold text-slate-900">${t.nama}</td>
+                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-bold">${t.jabatan}</span></td>
+                    <td class="py-3.5 px-4 font-mono text-slate-500">${t.password}</td>
+                    <td class="py-3.5 px-4 text-right space-x-1">
+                      <button type="button" onclick="openModalGuruForm('${t.nip}')" class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold">Edit</button>
+                      <button type="button" onclick="removeTeacherAccount('${t.nip}')" class="cursor-pointer px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold">Hapus</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openModalGuruForm(editNip = "") {
+      const t = editNip ? db.teachers.find(x => x.nip === editNip) : null;
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">${t ? 'Edit Akun Guru / Tanse' : 'Tambah Akun Guru / Tanse'}</h3>
+            <button type="button" onclick="closeModal()" class="cursor-pointer w-8 h-8 rounded-xl bg-slate-100 font-bold">&times;</button>
+          </div>
+          <form onsubmit="saveGuruForm(event, '${editNip}')" class="space-y-4 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Username / NIP Khusus</label>
+              <input type="text" id="f-gru-nip" required ${t ? 'readonly' : ''} value="${t ? t.nip : ''}" placeholder="NIP19920510"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 ${t ? 'bg-slate-100 text-slate-500' : ''}" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Nama Lengkap & Gelar</label>
+              <input type="text" id="f-gru-nama" required value="${t ? t.nama : ''}" placeholder="Ust. Ahmad Fauzi, S.Pd."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Jabatan / Peran</label>
+              <input type="text" id="f-gru-jabatan" required value="${t ? t.jabatan : 'Tim Tanse & Kesiswaan'}"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Password Login</label>
+              <input type="text" id="f-gru-pass" required value="${t ? t.password : 'guru123'}"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="cursor-pointer px-4 py-2.5 rounded-xl border border-slate-300 font-bold">Batal</button>
+              <button type="submit" class="cursor-pointer px-5 py-2.5 rounded-xl bg-sky-800 text-white font-bold">Simpan Akun Guru</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveGuruForm(e, editNip) {
+      e.preventDefault();
+      const nip = document.getElementById("f-gru-nip").value.trim();
+      const nama = document.getElementById("f-gru-nama").value.trim();
+      const jabatan = document.getElementById("f-gru-jabatan").value.trim();
+      const password = document.getElementById("f-gru-pass").value.trim();
+
+      if (editNip) {
+        const item = db.teachers.find(x => x.nip === editNip);
+        if (item) Object.assign(item, { nama, jabatan, password });
+        pushToGoogleSheets("Guru", "ADMIN_EDIT_GURU", { nip, nama, jabatan }, `Admin mengubah akun guru ${nama}`);
+        showToast("Akun Guru Diperbarui", `Data ${nama} disimpan.`, "success");
+      } else {
+        if (db.teachers.some(x => x.nip.toLowerCase() === nip.toLowerCase())) {
+          showToast("NIP Sudah Ada", "Gunakan Username/NIP lain.", "danger");
+          return;
+        }
+        db.teachers.push({ nip, nama, jabatan, password });
+        pushToGoogleSheets("Guru", "ADMIN_TAMBAH_GURU", { nip, nama, jabatan }, `Admin menambah akun guru: ${nama}`);
+        showToast("Akun Guru Ditambahkan", `${nama} berhasil ditambahkan.`, "success");
+      }
+
+      saveDatabase();
+      closeModal();
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    function removeTeacherAccount(nip) {
+      if (db.teachers.length <= 1) {
+        showToast("Minimal 1 Akun", "Sistem harus memiliki minimal 1 akun Guru/Tanse.", "warning");
+        return;
+      }
+      db.teachers = db.teachers.filter(t => t.nip !== nip);
+      saveDatabase();
+      pushToGoogleSheets("Guru", "ADMIN_HAPUS_GURU", { nip }, `Admin menghapus akun guru ${nip}`);
+      showToast("Akun Guru Dihapus", `Akun ${nip} dihapus.`, "warning");
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    // --- ADMIN CRUD PASAL E-BOOK & BOBOT POIN ---
+    function viewAdminPasal() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 mb-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-1">⚖️ BOBOT POIN PELANGGARAN</span>
+                <h2 class="text-lg font-extrabold text-slate-900">Kategori Pelanggaran & Bobot Poin Sanksi</h2>
+              </div>
+              <button type="button" onclick="openModalKategoriForm()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow">
+                + Tambah Kategori Pelanggaran
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                    <th class="py-2.5 px-4">Pasal</th>
+                    <th class="py-2.5 px-4">Nama Pelanggaran</th>
+                    <th class="py-2.5 px-4">Bobot Poin</th>
+                    <th class="py-2.5 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${db.jenisPelanggaran.map(j => `
+                    <tr>
+                      <td class="py-3 px-4 font-bold text-emerald-700">${j.pasal}</td>
+                      <td class="py-3 px-4 font-bold text-slate-900">${j.nama}</td>
+                      <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-extrabold border border-rose-200">+${j.poin} Poin</span></td>
+                      <td class="py-3 px-4 text-right space-x-1">
+                        <button type="button" onclick="openModalKategoriForm('${j.id}')" class="cursor-pointer px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-bold">Edit</button>
+                        <button type="button" onclick="deleteKategoriItem('${j.id}')" class="cursor-pointer px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold">Hapus</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 mb-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-1">📖 E-BOOK PASAL BPKM</span>
+                <h2 class="text-lg font-extrabold text-slate-900">Redaksi Pasal E-Book BPKM (${db.ebookPasal.length} Pasal)</h2>
+              </div>
+              <button type="button" onclick="openModalPasalForm()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">
+                + Tambah Pasal Baru
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${db.ebookPasal.map(p => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="px-2.5 py-0.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">${p.pasal}</span>
+                      <span class="text-[11px] font-bold text-amber-800">${p.poinInfo}</span>
+                    </div>
+                    <h4 class="text-sm font-extrabold text-slate-900">${p.judul}</h4>
+                    <p class="text-xs text-slate-600 mt-1 line-clamp-2">${p.isi}</p>
+                  </div>
+                  <div class="mt-3 pt-2 border-t border-slate-200 flex justify-end gap-3 text-xs">
+                    <button type="button" onclick="openModalPasalForm('${p.id}')" class="cursor-pointer text-sky-700 font-bold hover:underline">Edit Pasal</button>
+                    <button type="button" onclick="deletePasalItem('${p.id}')" class="cursor-pointer text-rose-700 font-bold hover:underline">Hapus</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openModalKategoriForm(editId = "") {
+      const item = editId ? db.jenisPelanggaran.find(j => j.id === editId) : null;
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">${item ? 'Edit Kategori Pelanggaran' : 'Tambah Kategori Pelanggaran'}</h3>
+            <button type="button" onclick="closeModal()" class="cursor-pointer w-8 h-8 rounded-xl bg-slate-100 font-bold">&times;</button>
+          </div>
+          <form onsubmit="saveKategoriForm(event, '${editId}')" class="space-y-4 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Pasal Rujukan</label>
+                <input type="text" id="f-kat-pasal" required value="${item ? item.pasal : 'Pasal 4'}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Bobot Poin</label>
+                <input type="number" id="f-kat-poin" min="1" max="50" required value="${item ? item.poin : 5}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Nama Pelanggaran</label>
+              <input type="text" id="f-kat-nama" required value="${item ? item.nama : ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="cursor-pointer px-4 py-2 rounded-xl border border-slate-300 font-bold">Batal</button>
+              <button type="submit" class="cursor-pointer px-5 py-2 rounded-xl bg-amber-600 text-white font-bold">Simpan</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveKategoriForm(e, editId) {
+      e.preventDefault();
+      const pasal = document.getElementById("f-kat-pasal").value.trim();
+      const poin = Math.max(1, parseInt(document.getElementById("f-kat-poin").value, 10) || 2);
+      const nama = document.getElementById("f-kat-nama").value.trim();
+
+      if (editId) {
+        const obj = db.jenisPelanggaran.find(j => j.id === editId);
+        if (obj) Object.assign(obj, { pasal, poin, nama });
+      } else {
+        db.jenisPelanggaran.push({ id: "jp-" + Date.now(), pasal, poin, nama });
+      }
+      saveDatabase();
+      pushToGoogleSheets("Pasal_BPKM", "ADMIN_UPDATE_BOBOT", { pasal, nama, poin }, `Admin memperbarui kategori [${pasal}] ${nama} (+${poin} poin)`);
+      closeModal();
+      showToast("Kategori Disimpan", "Bobot poin pelanggaran berhasil diperbarui.", "success");
+      renderWorkspace();
+    }
+
+    function deleteKategoriItem(id) {
+      db.jenisPelanggaran = db.jenisPelanggaran.filter(j => j.id !== id);
+      saveDatabase();
+      showToast("Kategori Dihapus", "Kategori pelanggaran dihapus.", "warning");
+      renderWorkspace();
+    }
+
+    function openModalPasalForm(editId = "") {
+      const p = editId ? db.ebookPasal.find(x => x.id === editId) : null;
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">${p ? 'Edit Pasal E-Book' : 'Tambah Pasal E-Book'}</h3>
+            <button type="button" onclick="closeModal()" class="cursor-pointer w-8 h-8 rounded-xl bg-slate-100 font-bold">&times;</button>
+          </div>
+          <form onsubmit="savePasalForm(event, '${editId}')" class="space-y-4 text-xs">
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Nomor Pasal</label>
+                <input type="text" id="f-psl-num" required value="${p ? p.pasal : 'Pasal ' + (db.ebookPasal.length + 1)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Kategori</label>
+                <input type="text" id="f-psl-kat" required value="${p ? p.kategori : 'Kedisiplinan'}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Label Poin</label>
+                <input type="text" id="f-psl-poin" required value="${p ? p.poinInfo : '+3 Poin'}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Judul Pasal</label>
+              <input type="text" id="f-psl-judul" required value="${p ? p.judul : ''}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Isi Pasal</label>
+              <textarea id="f-psl-isi" rows="4" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300">${p ? p.isi : ''}</textarea>
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="cursor-pointer px-4 py-2 rounded-xl border border-slate-300 font-bold">Batal</button>
+              <button type="submit" class="cursor-pointer px-5 py-2 rounded-xl bg-emerald-700 text-white font-bold">Simpan Pasal</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function savePasalForm(e, editId) {
+      e.preventDefault();
+      const pasal = document.getElementById("f-psl-num").value.trim();
+      const kategori = document.getElementById("f-psl-kat").value.trim();
+      const poinInfo = document.getElementById("f-psl-poin").value.trim();
+      const judul = document.getElementById("f-psl-judul").value.trim();
+      const isi = document.getElementById("f-psl-isi").value.trim();
+
+      if (editId) {
+        const obj = db.ebookPasal.find(x => x.id === editId);
+        if (obj) Object.assign(obj, { pasal, kategori, poinInfo, judul, isi });
+      } else {
+        db.ebookPasal.push({ id: "PSL-" + Date.now(), pasal, kategori, poinInfo, judul, isi });
+      }
+      saveDatabase();
+      pushToGoogleSheets("Pasal_BPKM", "ADMIN_UPDATE_EBOOK", { pasal, judul }, `Admin memperbarui E-Book: ${pasal} - ${judul}`);
+      closeModal();
+      showToast("Pasal E-Book Tersimpan", `${pasal} berhasil diperbarui.`, "success");
+      renderWorkspace();
+    }
+
+    function deletePasalItem(id) {
+      db.ebookPasal = db.ebookPasal.filter(p => p.id !== id);
+      saveDatabase();
+      showToast("Pasal Dihapus", "Pasal dihapus dari E-Book.", "warning");
+      renderWorkspace();
+    }
+
+    // --- ADMIN CRUD BANK SOAL KUIS ---
+    function viewAdminSoal() {
+      const cats = ["Semua", ...new Set(db.bankSoal.map(s => s.kategori))];
+      const filtered = filterAdminSoalKat === "Semua" ? db.bankSoal : db.bankSoal.filter(s => s.kategori === filterAdminSoalKat);
+
+      return `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 mb-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold mb-1">📝 BANK SOAL KUIS PEMULIHAN</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Manajemen Bank Soal Kuis (${db.bankSoal.length} Master Soal)</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select onchange="filterAdminSoalKat=this.value; renderWorkspace();" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                ${cats.map(c => `<option value="${c}" ${c === filterAdminSoalKat ? 'selected' : ''}>Kategori: ${c}</option>`).join("")}
+              </select>
+              <button type="button" onclick="openModalSoalForm()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold shadow">
+                + Tambah Soal Baru
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${filtered.map((s, idx) => `
+              <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[11px] font-bold">#${idx + 1} • ${s.kategori}</span>
+                    <p class="text-sm font-extrabold text-slate-900 mt-1.5">${s.q}</p>
+                  </div>
+                  <div class="space-x-1 shrink-0">
+                    <button type="button" onclick="openModalSoalForm('${s.id}')" class="cursor-pointer px-3 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold">Edit</button>
+                    <button type="button" onclick="deleteSoalItem('${s.id}')" class="cursor-pointer px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Hapus</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs">
+                  ${s.opts.map((opt, i) => `
+                    <div class="px-3 py-2 rounded-xl border ${i === s.ans ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold' : 'bg-white border-slate-200 text-slate-600'}">
+                      <strong>${String.fromCharCode(65 + i)}.</strong> ${opt} ${i === s.ans ? '✓ (Kunci)' : ''}
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function openModalSoalForm(editId = "") {
+      const s = editId ? db.bankSoal.find(x => x.id === editId) : null;
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">${s ? 'Edit Soal Kuis' : 'Tambah Soal Kuis Baru'}</h3>
+            <button type="button" onclick="closeModal()" class="cursor-pointer w-8 h-8 rounded-xl bg-slate-100 font-bold">&times;</button>
+          </div>
+          <form onsubmit="saveSoalForm(event, '${editId}')" class="space-y-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Kategori Soal</label>
+              <input type="text" id="f-sl-kat" required value="${s ? s.kategori : 'Seragam & Atribut'}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Pertanyaan</label>
+              <textarea id="f-sl-q" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">${s ? s.q : ''}</textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div><label class="block font-bold mb-1">Opsi A</label><input type="text" id="f-sl-o0" required value="${s ? s.opts[0] : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+              <div><label class="block font-bold mb-1">Opsi B</label><input type="text" id="f-sl-o1" required value="${s ? s.opts[1] : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+              <div><label class="block font-bold mb-1">Opsi C</label><input type="text" id="f-sl-o2" required value="${s ? s.opts[2] : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+              <div><label class="block font-bold mb-1">Opsi D</label><input type="text" id="f-sl-o3" required value="${s ? s.opts[3] : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Kunci Jawaban</label>
+              <select id="f-sl-ans" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-emerald-800">
+                <option value="0" ${s && s.ans === 0 ? 'selected' : ''}>Opsi A</option>
+                <option value="1" ${s && s.ans === 1 ? 'selected' : ''}>Opsi B</option>
+                <option value="2" ${s && s.ans === 2 ? 'selected' : ''}>Opsi C</option>
+                <option value="3" ${s && s.ans === 3 ? 'selected' : ''}>Opsi D</option>
+              </select>
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="cursor-pointer px-4 py-2 rounded-xl border border-slate-300 font-bold">Batal</button>
+              <button type="submit" class="cursor-pointer px-5 py-2 rounded-xl bg-purple-700 text-white font-bold">Simpan Soal</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveSoalForm(e, editId) {
+      e.preventDefault();
+      const kategori = document.getElementById("f-sl-kat").value.trim();
+      const q = document.getElementById("f-sl-q").value.trim();
+      const opts = [
+        document.getElementById("f-sl-o0").value.trim(),
+        document.getElementById("f-sl-o1").value.trim(),
+        document.getElementById("f-sl-o2").value.trim(),
+        document.getElementById("f-sl-o3").value.trim()
+      ];
+      const ans = parseInt(document.getElementById("f-sl-ans").value, 10) || 0;
+
+      if (editId) {
+        const obj = db.bankSoal.find(x => x.id === editId);
+        if (obj) Object.assign(obj, { kategori, q, opts, ans });
+      } else {
+        db.bankSoal.push({ id: "SOAL-" + Date.now(), kategori, q, opts, ans });
+      }
+      saveDatabase();
+      pushToGoogleSheets("Log_Admin", "ADMIN_UPDATE_SOAL", { kategori, q }, `Admin memperbarui bank soal kategori ${kategori}`);
+      closeModal();
+      showToast("Soal Tersimpan", "Bank soal kuis pemulihan berhasil diperbarui.", "success");
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    function deleteSoalItem(id) {
+      if (db.bankSoal.length <= 1) {
+        showToast("Minimal 1 Soal", "Bank soal harus memiliki minimal 1 soal.", "warning");
+        return;
+      }
+      db.bankSoal = db.bankSoal.filter(s => s.id !== id);
+      saveDatabase();
+      showToast("Soal Dihapus", "Soal dihapus dari bank soal.", "warning");
+      renderNavBar();
+      renderWorkspace();
+    }
+
+    // -----------------------------------------------------------------------
+    // I. DATABASE GOOGLE SHEETS & APPS SCRIPT (Code.gs)
+    // -----------------------------------------------------------------------
+    function viewDatabaseSheets() {
+      const codeGs = `// KODE GOOGLE APPS SCRIPT (Code.gs) - BPKM SMA ISLAM AL AZHAR 19
+// Tab Otomatis: Siswa, Guru, Pasal_BPKM, Pelanggaran, Tugas_Pemulihan, Log_Admin
+// Cara Pasang:
+// 1. Buka Google Sheets -> Extensions -> Apps Script
+// 2. Paste kode ini -> Save -> Deploy -> New Deployment -> Web App
+// 3. Execute as: Me | Who has access: Anyone -> Deploy & Salin URL Web App!
+
+function doPost(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var data = JSON.parse(e.postData.contents);
+    var sheetName = data.sheetName || "Log_Admin";
+    var sheet = ss.getSheetByName(sheetName);
+    if (!sheet) {
+      sheet = ss.insertSheet(sheetName);
+      sheet.appendRow(["Timestamp", "Aksi", "Detail Payload JSON"]);
+      sheet.getRange("A1:C1").setFontWeight("bold").setBackground("#065f46").setFontColor("#ffffff");
+    }
+    sheet.appendRow([
+      data.timestamp || new Date().toLocaleString(),
+      data.action || "SYNC",
+      JSON.stringify(data.payload)
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", sheet: sheetName }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 border border-emerald-200 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">📗 INTEGRASI GOOGLE SHEETS</span>
+                <h2 class="text-xl font-extrabold text-slate-900">Koneksi Google Apps Script & Export CSV</h2>
+                <p class="text-xs text-slate-500 mt-1">Setiap perubahan data otomatis dicatat pada tabel log Spreadsheet dan dikirim ke URL Web App Anda jika terpasang.</p>
+              </div>
+              <button type="button" onclick="downloadSpreadsheetCsv()" class="cursor-pointer px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow shrink-0">
+                📥 Download / Export CSV
+              </button>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-6 space-y-3">
+                <label class="block text-xs font-bold text-slate-700 uppercase">URL Web App Google Apps Script:</label>
+                <div class="flex gap-2">
+                  <input type="url" id="inp-gsheet-url" value="${db.gsheetWebhookUrl}" placeholder="https://script.google.com/macros/s/.../exec"
+                    class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs outline-none" />
+                  <button type="button" onclick="saveWebhookUrl()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-xs font-bold">
+                    Simpan URL
+                  </button>
+                </div>
+                <button type="button" onclick="testWebhookConnection()" class="cursor-pointer px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                  🔌 Uji Koneksi & Kirim Ping Sinkronisasi
+                </button>
+              </div>
+
+              <div class="lg:col-span-6 bg-slate-900 text-slate-200 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold text-emerald-400">Kode Google Apps Script (Code.gs)</span>
+                  <button type="button" onclick="copyCodeGs()" class="cursor-pointer px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white">Salin Kode</button>
+                </div>
+                <textarea id="txt-code-gs" readonly rows="4" class="w-full bg-slate-950 text-emerald-300 font-mono text-[11px] p-2.5 rounded-xl border border-slate-800 outline-none">${codeGs}</textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">📊 Live Spreadsheet View — Log Transaksi Database</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+              <table class="w-full text-left border-collapse text-xs font-mono">
+                <thead>
+                  <tr class="bg-emerald-900 text-white">
+                    <th class="py-2.5 px-3 border-r border-emerald-800">Timestamp</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-800">Sheet</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-800">Aksi</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-800">Detail</th>
+                    <th class="py-2.5 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${db.sheetLogs.map(l => `
+                    <tr class="hover:bg-emerald-50/40">
+                      <td class="py-2.5 px-3 border-r border-slate-200 whitespace-nowrap">${l.timestamp}</td>
+                      <td class="py-2.5 px-3 border-r border-slate-200 font-bold text-emerald-800">${l.sheetName}</td>
+                      <td class="py-2.5 px-3 border-r border-slate-200 text-sky-800">${l.aksi}</td>
+                      <td class="py-2.5 px-3 border-r border-slate-200 font-sans text-slate-700">${l.detail}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap text-emerald-700 font-sans font-bold">✓ ${l.syncStatus}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveWebhookUrl() {
+      const url = document.getElementById("inp-gsheet-url").value.trim();
+      db.gsheetWebhookUrl = url;
+      saveDatabase();
+      refreshSheetsIndicator();
+      showToast("URL Google Sheets Disimpan", url ? "Webhook Google Apps Script aktif!" : "Mode penyimpanan lokal aktif.", "success");
+      renderWorkspace();
+    }
+
+    function testWebhookConnection() {
+      pushToGoogleSheets("Log_Admin", "TEST_CONNECTION_PING", { status: "OK", app: "BPKM Al Azhar 19" }, "Uji koneksi & sinkronisasi ping ke Google Sheets");
+      showToast("Ping Sinkronisasi Terkirim", "Log pengujian telah tercatat pada tabel Google Sheets.", "success");
+      renderWorkspace();
+    }
+
+    function copyCodeGs() {
+      const el = document.getElementById("txt-code-gs");
+      el.select();
+      document.execCommand("copy");
+      showToast("Kode Tersalin", "Kode Google Apps Script (Code.gs) berhasil disalin.", "success");
+    }
+
+    function downloadSpreadsheetCsv() {
+      let csv = "NISN,Nama Siswa,Kelas,Total Poin,Status,Jumlah Pelanggaran\n";
+      db.students.forEach(s => {
+        csv += `"${s.nisn}","${s.nama}","${s.kelas}",${s.poin},"${getPointStatusMeta(s.poin).label}",${s.violations.length}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_BPKM_AlAzhar19_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Export CSV Berhasil", "File CSV siap dibuka di Google Sheets.", "success");
+    }
+  </script>
+</body>
+</html>
